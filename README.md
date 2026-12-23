@@ -37,6 +37,24 @@ CPU가 메모리 접근을 요청하면 APB Requester가 주소를 해석해 Sla
 | Read Data MUX | 선택된 Slave의 `PRDATA` 전달 |
 | PREADY 조합 로직 | 각 Slave의 `PREADY`를 하나로 합침 |
 
+## RTL 폴더 구조
+
+```text
+rtl/
+├── rv32i.sv                 # 최상위(rv32i_top): CPU, ROM, APB 장치 연결
+├── rv32i_cpu.sv             # CPU: Control Unit과 Datapath 연결
+├── rv32i_control_unit.sv    # 멀티사이클 FSM, 명령어별 제어 신호와 APB 요청 생성
+├── rv32i_datapath.sv        # Register File, ALU, 즉치 확장, PC, Write-back MUX
+├── instruction_mem.sv       # 명령어 ROM (32bit × 128)
+├── rv32i_instr.rom          # ROM에 올릴 기계어 (GPO 출력 테스트)
+├── apb_requester_prof.sv    # APB FSM, 주소 디코더, 읽기 데이터·READY MUX
+├── apb_data_mem.sv          # Slave 0: 데이터 RAM (256 byte)
+├── apb_gpo.sv               # Slave 1: 8bit 출력 포트 (DDR, ODR)
+├── apb_gpi.sv               # Slave 2: 8bit 입력 포트, 2단 동기화 (DDR, IDR)
+└── pkg/
+    └── rv32i_pkg.sv         # opcode, funct, FSM 상태 등 공통 정의
+```
+
 ## 주소 맵
 
 | Slave | 장치 | 주소 범위 |
