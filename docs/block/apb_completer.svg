@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1026" width="1100" height="1026" role="img" aria-label="APB Completer 내부 블록 다이어그램"><defs><marker id="b" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#0284c7"/></marker><marker id="g" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#059669"/></marker><marker id="r" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#ef4444"/></marker><marker id="o" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#f59e0b"/></marker><marker id="t" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#0d9488"/></marker><marker id="d" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1e293b"/></marker></defs><rect width="1100" height="1026" fill="#fff"/><g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
+<rect x="12" y="46" width="128" height="966" rx="0" fill="#fff" stroke="#1f5e4b" stroke-width="1.8" />
+<text x="76" y="68" font-size="13" font-weight="800" text-anchor="middle" fill="#1f5e4b">U_APB_REQ</text>
+<text x="76" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">APB Requester</text>
+<text x="130" y="118" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">PSELx</text>
+<path d="M 140 114 H 160" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<path d="M 160 114 V 770" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<text x="130" y="142" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">PENABLE</text>
+<path d="M 140 138 H 171" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<path d="M 171 138 V 794" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<text x="130" y="166" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">PWRITE</text>
+<path d="M 140 162 H 182" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<path d="M 182 162 V 818" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<text x="130" y="208" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">PADDR</text>
+<path d="M 140 204 H 193" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<path d="M 193 204 V 860" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<text x="130" y="240" font-size="12" font-weight="700" text-anchor="end" fill="#0f172a">PWDATA</text>
+<path d="M 140 236 H 204" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<path d="M 204 236 V 892" fill="none" stroke="#0284c7" stroke-width="1.9"/>
+<text x="182" y="32" font-size="12.5" font-weight="800" text-anchor="middle" fill="#0284c7">APB BUS</text>
+<text x="965" y="32" font-size="13" font-weight="800" text-anchor="end" fill="#334155">APB COMPLETER (Slave 0~2)</text>
+<rect x="230" y="46" width="735" height="310" rx="5" fill="#fcfdff" stroke="#0f172a" stroke-width="1.5" />
+<rect x="230" y="46" width="735" height="32" rx="5" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1.2"/><rect x="230" y="46" width="7" height="310" rx="2" fill="#059669"/>
+<text x="250" y="67" font-size="15" font-weight="800" text-anchor="start" fill="#0f172a">Slave 0 : RAM</text>
+<text x="395" y="67" font-size="12" font-weight="700" text-anchor="start" fill="#334155">U_APB_DATA_MEM (apb_data_mem.sv)</text>
+<text x="951" y="67" font-size="12" font-weight="800" text-anchor="end" fill="#059669">PSELx[0] | 0x1000_0xxx</text>
+<path d="M 160 114 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="160" cy="114" r="3" fill="#334155"/>
+<text x="244" y="109" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PSELx[0]</text>
+<path d="M 171 138 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="171" cy="138" r="3" fill="#334155"/>
+<text x="244" y="133" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PENABLE</text>
+<path d="M 182 162 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="182" cy="162" r="3" fill="#334155"/>
+<text x="244" y="157" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWRITE</text>
+<path d="M 193 204 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="193" cy="204" r="3" fill="#334155"/>
+<text x="244" y="199" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PADDR</text>
+<path d="M 204 236 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="204" cy="236" r="3" fill="#334155"/>
+<text x="244" y="231" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWDATA</text>
+<text x="244" y="273" font-size="11.5" font-weight="700" text-anchor="start" fill="#059669">PREADY</text>
+<text x="244" y="318" font-size="11.5" font-weight="700" text-anchor="start" fill="#0284c7">PRDATA</text>
+<path d="M 230 278 H 140" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M 230 303 H 140" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="130" y="274" font-size="11.5" font-weight="700" text-anchor="end" fill="#059669">PREADY[0]</text>
+<text x="130" y="317" font-size="11.5" font-weight="700" text-anchor="end" fill="#0284c7">PRDATA0</text>
+<path d="M 230 114 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 230 138 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 335 107 H 349 A 19 19 0 0 1 349 145 H 335 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="350" y="131" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 368 126 H 384 V 278 H 230" fill="none" stroke="#059669" stroke-width="1.6"/>
+<path d="M 384 138 H 410" fill="none" stroke="#059669" stroke-width="1.6"/>
+<circle cx="384" cy="138" r="3" fill="#334155"/>
+<path d="M 230 162 H 410" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 410 131 H 424 A 19 19 0 0 1 424 169 H 410 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="425" y="155" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 443 150 H 466 V 120 H 540" fill="none" stroke="#ef4444" stroke-width="1.6" marker-end="url(#r)"/>
+<text x="455" y="145" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ef4444">we</text>
+<path d="M 230 236 H 502 V 150 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<rect x="540" y="104" width="110" height="62" rx="0" fill="#fff" stroke="#0f172a" stroke-width="1.35" />
+<text x="595" y="130" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Store</text>
+<text x="595" y="149" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">SB / SH / SW</text>
+<path d="M 650 135 H 700" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 230 204 H 700" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<rect x="561.2" y="197" width="67.6" height="14" fill="#fcfdff"/>
+<text x="595" y="208" font-size="11" font-weight="700" text-anchor="middle" fill="#334155">PADDR[7:0]</text>
+<rect x="700" y="104" width="135" height="142" rx="0" fill="#fff" stroke="#0f172a" stroke-width="1.35" />
+<text x="767" y="166" font-size="15" font-weight="800" text-anchor="middle" fill="#0f172a">data_ram</text>
+<text x="767" y="186" font-size="12" font-weight="700" text-anchor="middle" fill="#475569">8bit x 256</text>
+<polygon points="700,226 711,233 700,240" fill="#fff" stroke="#0f172a" stroke-width="1.2"/>
+<rect x="540" y="272" width="110" height="62" rx="0" fill="#fff" stroke="#0f172a" stroke-width="1.35" />
+<text x="595" y="298" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">Load</text>
+<text x="595" y="317" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">LB / LH / LW</text>
+<path d="M 767 246 V 292 H 650" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 540 303 H 230" fill="none" stroke="#0284c7" stroke-width="1.6"/>
+<path d="M 995 175 H 880 V 91 H 595 V 104" fill="none" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#o)"/>
+<path d="M 880 175 V 318 H 650" fill="none" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#o)"/>
+<circle cx="880" cy="175" r="3" fill="#334155"/>
+<rect x="751.6" y="311" width="36.8" height="14" fill="#fcfdff"/>
+<text x="770" y="322" font-size="11" font-weight="700" text-anchor="middle" fill="#b45309">itype</text>
+<rect x="995" y="153" width="92" height="44" rx="5" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" />
+<text x="1041" y="172" font-size="12.5" font-weight="800" text-anchor="middle" fill="#b45309">itype[2:0]</text>
+<text x="1041" y="188" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">from CPU</text>
+<rect x="230" y="374" width="735" height="310" rx="5" fill="#fcfdff" stroke="#0f172a" stroke-width="1.5" />
+<rect x="230" y="374" width="735" height="32" rx="5" fill="#0284c7" fill-opacity="0.12" stroke="#0284c7" stroke-width="1.2"/><rect x="230" y="374" width="7" height="310" rx="2" fill="#0284c7"/>
+<text x="250" y="395" font-size="15" font-weight="800" text-anchor="start" fill="#0f172a">Slave 1 : GPO</text>
+<text x="395" y="395" font-size="12" font-weight="700" text-anchor="start" fill="#334155">U_APB_GPO (apb_gpo.sv)</text>
+<text x="951" y="395" font-size="12" font-weight="800" text-anchor="end" fill="#0284c7">PSELx[1] | 0x2000_0xxx</text>
+<path d="M 160 442 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="160" cy="442" r="3" fill="#334155"/>
+<text x="244" y="437" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PSELx[1]</text>
+<path d="M 171 466 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="171" cy="466" r="3" fill="#334155"/>
+<text x="244" y="461" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PENABLE</text>
+<path d="M 182 490 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="182" cy="490" r="3" fill="#334155"/>
+<text x="244" y="485" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWRITE</text>
+<path d="M 193 532 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="193" cy="532" r="3" fill="#334155"/>
+<text x="244" y="527" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PADDR</text>
+<path d="M 204 564 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="204" cy="564" r="3" fill="#334155"/>
+<text x="244" y="559" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWDATA</text>
+<text x="244" y="601" font-size="11.5" font-weight="700" text-anchor="start" fill="#059669">PREADY</text>
+<text x="244" y="646" font-size="11.5" font-weight="700" text-anchor="start" fill="#0284c7">PRDATA</text>
+<path d="M 230 606 H 140" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M 230 631 H 140" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="130" y="602" font-size="11.5" font-weight="700" text-anchor="end" fill="#059669">PREADY[1]</text>
+<text x="130" y="645" font-size="11.5" font-weight="700" text-anchor="end" fill="#0284c7">PRDATA1</text>
+<path d="M 230 442 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 230 466 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 335 435 H 349 A 19 19 0 0 1 349 473 H 335 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="350" y="459" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 368 454 H 384 V 606 H 230" fill="none" stroke="#059669" stroke-width="1.6"/>
+<path d="M 384 466 H 410" fill="none" stroke="#059669" stroke-width="1.6"/>
+<circle cx="384" cy="466" r="3" fill="#334155"/>
+<path d="M 230 490 H 410" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 410 459 H 424 A 19 19 0 0 1 424 497 H 410 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="425" y="483" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 443 478 H 466" fill="none" stroke="#ef4444" stroke-width="1.6"/>
+<path d="M 230 532 H 484" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 230 564 H 502" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 466 478 V 432 H 540" fill="none" stroke="#ef4444" stroke-width="1.6" marker-end="url(#r)"/>
+<path d="M 484 532 V 446 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 502 564 V 460 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 466 478 V 518 H 540" fill="none" stroke="#ef4444" stroke-width="1.6" marker-end="url(#r)"/>
+<path d="M 484 532 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 502 546 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<circle cx="466" cy="478" r="3" fill="#334155"/>
+<circle cx="484" cy="532" r="3" fill="#334155"/>
+<circle cx="502" cy="546" r="3" fill="#334155"/>
+<path d="M 484 532 V 586 H 565 V 598" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<circle cx="484" cy="532" r="3" fill="#334155"/>
+<text x="455" y="473" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ef4444">we</text>
+<rect x="540" y="420" width="130" height="60" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+<text x="608.0" y="447" font-size="13" font-weight="800" text-anchor="middle" fill="#1e3a8a">DDR[7:0]</text>
+<text x="608.0" y="464" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">0x00 (R/W)</text>
+<polygon points="540,467 549,472 540,477" fill="#fff" stroke="#1d4ed8" stroke-width="1.1"/>
+<rect x="540" y="506" width="130" height="60" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+<text x="608.0" y="533" font-size="13" font-weight="800" text-anchor="middle" fill="#1e3a8a">ODR[7:0]</text>
+<text x="608.0" y="550" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">0x04 (R/W)</text>
+<polygon points="540,553 549,558 540,563" fill="#fff" stroke="#1d4ed8" stroke-width="1.1"/>
+<polygon points="545,603 587,590 587,672 545,659" fill="#fff" stroke="#0f172a" stroke-width="1.35"/>
+<text x="568" y="612" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0x00</text>
+<text x="568" y="651" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0x04</text>
+<text x="567" y="632" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0f172a">MUX</text>
+<path d="M 545 631 H 230" fill="none" stroke="#0284c7" stroke-width="1.6"/>
+<text x="594" y="671" font-size="10.5" font-weight="700" text-anchor="start" fill="#64748b">else : 0</text>
+<path d="M 670 450 H 815 V 519" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<path d="M 670 536 H 790" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<path d="M 720 450 V 608 H 587" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<path d="M 695 536 V 647 H 587" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="720" cy="450" r="3" fill="#334155"/>
+<circle cx="695" cy="536" r="3" fill="#334155"/>
+<polygon points="790,504 855,536 790,568" fill="#fff" stroke="#0284c7" stroke-width="1.7"/>
+<text x="810" y="540" font-size="11.5" font-weight="800" text-anchor="middle" fill="#0284c7">TRI</text>
+<path d="M 855 536 H 995" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t)"/>
+<text x="842" y="596" font-size="12" font-weight="700" text-anchor="middle" fill="#0284c7">GPO[i] = DDR[i] ? ODR[i] : 1'bz</text>
+<text x="830" y="481" font-size="11" font-weight="700" text-anchor="start" fill="#475569">enable</text>
+<rect x="995" y="514" width="92" height="44" rx="5" fill="#f0fdfa" stroke="#0284c7" stroke-width="1.6" />
+<text x="1041" y="533" font-size="12.5" font-weight="800" text-anchor="middle" fill="#0284c7">GPO[7:0]</text>
+<text x="1041" y="549" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">OUT (8b)</text>
+<rect x="230" y="702" width="735" height="310" rx="5" fill="#fcfdff" stroke="#0f172a" stroke-width="1.5" />
+<rect x="230" y="702" width="735" height="32" rx="5" fill="#0d9488" fill-opacity="0.12" stroke="#0d9488" stroke-width="1.2"/><rect x="230" y="702" width="7" height="310" rx="2" fill="#0d9488"/>
+<text x="250" y="723" font-size="15" font-weight="800" text-anchor="start" fill="#0f172a">Slave 2 : GPI</text>
+<text x="395" y="723" font-size="12" font-weight="700" text-anchor="start" fill="#334155">U_APB_GPI (apb_gpi.sv)</text>
+<text x="951" y="723" font-size="12" font-weight="800" text-anchor="end" fill="#0d9488">PSELx[2] | 0x2000_1xxx</text>
+<path d="M 160 770 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="160" cy="770" r="3" fill="#334155"/>
+<text x="244" y="765" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PSELx[2]</text>
+<path d="M 171 794 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="171" cy="794" r="3" fill="#334155"/>
+<text x="244" y="789" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PENABLE</text>
+<path d="M 182 818 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="182" cy="818" r="3" fill="#334155"/>
+<text x="244" y="813" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWRITE</text>
+<path d="M 193 860 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="193" cy="860" r="3" fill="#334155"/>
+<text x="244" y="855" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PADDR</text>
+<path d="M 204 892 H 230" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="204" cy="892" r="3" fill="#334155"/>
+<text x="244" y="887" font-size="11.5" font-weight="700" text-anchor="start" fill="#0f172a">PWDATA</text>
+<text x="244" y="929" font-size="11.5" font-weight="700" text-anchor="start" fill="#059669">PREADY</text>
+<text x="244" y="974" font-size="11.5" font-weight="700" text-anchor="start" fill="#0284c7">PRDATA</text>
+<path d="M 230 934 H 140" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#g)"/>
+<path d="M 230 959 H 140" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<text x="130" y="930" font-size="11.5" font-weight="700" text-anchor="end" fill="#059669">PREADY[2]</text>
+<text x="130" y="973" font-size="11.5" font-weight="700" text-anchor="end" fill="#0284c7">PRDATA2</text>
+<path d="M 230 770 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 230 794 H 335" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 335 763 H 349 A 19 19 0 0 1 349 801 H 335 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="350" y="787" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 368 782 H 384 V 934 H 230" fill="none" stroke="#059669" stroke-width="1.6"/>
+<path d="M 384 794 H 410" fill="none" stroke="#059669" stroke-width="1.6"/>
+<circle cx="384" cy="794" r="3" fill="#334155"/>
+<path d="M 230 818 H 410" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 410 787 H 424 A 19 19 0 0 1 424 825 H 410 Z" fill="#fff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="425" y="811" font-size="13" font-weight="800" text-anchor="middle" fill="#0f172a">&amp;</text>
+<path d="M 443 806 H 466" fill="none" stroke="#ef4444" stroke-width="1.6"/>
+<path d="M 230 860 H 484" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 230 892 H 502" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+<path d="M 466 806 V 760 H 540" fill="none" stroke="#ef4444" stroke-width="1.6" marker-end="url(#r)"/>
+<path d="M 484 860 V 774 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 502 892 V 788 H 540" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<path d="M 484 860 V 914 H 565 V 926" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#d)"/>
+<circle cx="484" cy="860" r="3" fill="#334155"/>
+<text x="455" y="801" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ef4444">we</text>
+<rect x="540" y="748" width="130" height="60" rx="3" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+<text x="608.0" y="775" font-size="13" font-weight="800" text-anchor="middle" fill="#1e3a8a">DDR[7:0]</text>
+<text x="608.0" y="792" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">0x00 (R/W)</text>
+<polygon points="540,795 549,800 540,805" fill="#fff" stroke="#1d4ed8" stroke-width="1.1"/>
+<polygon points="545,931 587,918 587,1000 545,987" fill="#fff" stroke="#0f172a" stroke-width="1.35"/>
+<text x="568" y="940" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0x00</text>
+<text x="568" y="979" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">0x04</text>
+<text x="567" y="960" font-size="10.5" font-weight="800" text-anchor="middle" fill="#0f172a">MUX</text>
+<path d="M 545 959 H 230" fill="none" stroke="#0284c7" stroke-width="1.6"/>
+<text x="594" y="999" font-size="10.5" font-weight="700" text-anchor="start" fill="#64748b">else : 0</text>
+<rect x="595" y="818" width="278" height="92" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text x="604" y="833" font-size="11" font-weight="800" text-anchor="start" fill="#0f766e">2-FF Synchronizer</text>
+<rect x="606" y="841" width="100" height="60" rx="3" fill="#eff6ff" stroke="#0d9488" stroke-width="1.6" />
+<text x="659.0" y="868" font-size="13" font-weight="800" text-anchor="middle" fill="#0f766e">IDR[7:0]</text>
+<text x="659.0" y="885" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">0x04 (RO)</text>
+<polygon points="606,888 615,893 606,898" fill="#fff" stroke="#0d9488" stroke-width="1.1"/>
+<rect x="752" y="841" width="112" height="60" rx="3" fill="#eff6ff" stroke="#0d9488" stroke-width="1.6" />
+<text x="811.0" y="868" font-size="13" font-weight="800" text-anchor="middle" fill="#0f766e">gpi_sync_ff1</text>
+<text x="811.0" y="885" font-size="11" font-weight="700" text-anchor="middle" fill="#475569">[7:0]</text>
+<polygon points="752,888 761,893 752,898" fill="#fff" stroke="#0d9488" stroke-width="1.1"/>
+<path d="M 670 778 H 942 V 859 H 924" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<path d="M 728 778 V 936 H 587" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#b)"/>
+<circle cx="728" cy="778" r="3" fill="#334155"/>
+<path d="M 922 848 H 910 A 23 23 0 0 0 910 894 H 922 Z" fill="#fff" stroke="#0d9488" stroke-width="1.6"/>
+<text x="906" y="876" font-size="13" font-weight="800" text-anchor="middle" fill="#0d9488">&amp;</text>
+<path d="M 995 883 H 924" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#t)"/>
+<path d="M 887 871 H 865" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#t)"/>
+<path d="M 752 871 H 707" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#t)"/>
+<path d="M 656 901 V 975 H 587" fill="none" stroke="#0d9488" stroke-width="1.6" marker-end="url(#t)"/>
+<text x="830" y="942" font-size="12" font-weight="700" text-anchor="middle" fill="#0d9488">gpi_sync_ff0 = GPI &amp; DDR</text>
+<rect x="995" y="861" width="92" height="44" rx="5" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6" />
+<text x="1041" y="880" font-size="12.5" font-weight="800" text-anchor="middle" fill="#0d9488">GPI[7:0]</text>
+<text x="1041" y="896" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569">IN (8b)</text>
+</g></svg>

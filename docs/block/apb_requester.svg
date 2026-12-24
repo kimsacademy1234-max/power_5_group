@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="690 240 710 420" width="994" height="588" role="img" aria-label="Execute">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1385 176 485 906" width="655" height="1223" role="img" aria-label="APB Requester 내부 블록 다이어그램">
         <style>.wire-base{fill:none;stroke:#1e293b;stroke-width:1.45;stroke-linejoin:miter}</style><rect width="2285" height="1290" fill="#ffffff"/><defs>
           <marker id="arr-default" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
             <path d="M 0 0.5 L 9.5 4 L 0 7.5 z" fill="#1e293b"/>
@@ -62,7 +62,7 @@
             <text x="1271" y="358" font-size="9" font-weight="700" text-anchor="middle" fill="#92400e">EXECUTE→MEM</text>
             <rect x="1232" y="762" width="78" height="17" rx="3" fill="#ccfbf1" stroke="#5eead4" stroke-width="0.9"/>
             <text x="1271" y="774" font-size="9" font-weight="700" text-anchor="middle" fill="#115e59">MEM→WB</text>
-            <rect x="1405" y="185" width="380" height="1081" fill="#ffffff" stroke="#1f5e4b" stroke-width="1.8"/>
+            <rect x="1405" y="185" width="380" height="888" fill="#ffffff" stroke="#1f5e4b" stroke-width="1.8"/>
             <text x="1775" y="205" font-size="12.5" font-weight="700" text-anchor="end" fill="#1f5e4b">U_APB_REQ (apb_requester_prof.sv)</text>
           </g>
           <g id="layer-blocks" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace">
@@ -182,6 +182,14 @@
               <text x="1271" y="728" font-size="10" font-weight="800" text-anchor="middle" fill="#1e3a8a">memwb</text>
               <text x="1271" y="743" font-size="9" text-anchor="middle" fill="#475569">FF</text>
               <polygon points="1302,742 1294,747 1302,752" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.1"/>
+            </g>
+            <g id="blk-mx2">
+              <polygon points="1145,672 1185,650 1185,900 1145,878" fill="#ffffff" stroke="#0f172a" stroke-width="1.35"/>
+              <text id="mx2-p0" x="1172" y="684" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">0</text>
+              <text id="mx2-p1" x="1172" y="734" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">1</text>
+              <text id="mx2-p2" x="1172" y="784" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">2</text>
+              <text id="mx2-p3" x="1172" y="834" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">3</text>
+              <text id="mx2-p4" x="1172" y="879" font-size="12" font-weight="700" text-anchor="middle" fill="#0f172a">4</text>
             </g>
             <g id="blk-pc">
               <rect x="430" y="1090" width="120" height="62" fill="#ffffff" stroke="#0f172a" stroke-width="1.35"/>
@@ -412,6 +420,8 @@
             <text x="1352" y="622" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f172a">wdata</text>
             <rect x="1324" y="714" width="60" height="14" fill="#fff"/>
             <text x="1354" y="724" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0d9488">rdata</text>
+            <rect x="1192" y="655" width="38" height="18" fill="#fff" stroke="#e53935" stroke-width="1.2"/>
+            <text x="1211" y="668" font-size="9.5" text-anchor="middle" fill="#0f172a">ALU</text>
             <rect x="1190" y="707" width="46" height="18" fill="#fff" stroke="#0d9488" stroke-width="1.2"/>
             <text x="1213" y="720" font-size="9" text-anchor="middle" fill="#0f172a">memwb</text>
             <rect x="1196" y="758" width="34" height="18" fill="#fff" stroke="#f4901e" stroke-width="1.2"/>
@@ -450,4 +460,4 @@
       <text x="1769.5" y="690" font-size="8" font-weight="700" text-anchor="middle" fill="#0284c7">PRDATA</text>
     </g>
           </g>
-      <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace"><rect x="840.2" y="246" width="39.6" height="14" fill="#fff"/><text x="860" y="256" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">alusrc</text><rect x="971.2" y="246" width="67.6" height="14" fill="#fff"/><text x="1005" y="256" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">alu_control</text><rect x="1148.0" y="246" width="34.0" height="14" fill="#fff"/><text x="1165" y="256" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">wbsrc</text></g></svg>
+      <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace"><rect x="1423.0" y="724" width="34.0" height="14" fill="#fff"/><text x="1440" y="734" font-size="10" font-weight="700" text-anchor="middle">rdata</text><rect x="1423.0" y="986" width="34.0" height="14" fill="#fff"/><text x="1440" y="996" font-size="10" font-weight="700" text-anchor="middle">READY</text></g></svg>

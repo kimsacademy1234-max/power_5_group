@@ -28,59 +28,33 @@ CPU가 메모리 접근을 요청하면 APB Requester가 주소를 해석해 Sla
 - **요청 신호:** `addr`, `wdata`, `wreq`, `rreq` (`itype`은 RAM에 직접 연결)
 - **응답 신호:** `rdata`, `READY`
 
+### 전체 블록 다이어그램
+
+현재 `rtl/` 코드를 기준으로 그린 구조입니다. 이미지를 누르면 크게 볼 수 있습니다. 회색 점선으로 표시한 Slave 3~5는 주소만 배정되어 있고 아직 연결되지 않았습니다.
+
+[![전체 블록 다이어그램](docs/block_diagram.svg)](docs/block_diagram.svg)
+
 ### 상세 블록 다이어그램
 
-현재 `rtl/` 코드를 기준으로 그린 구조를 부분별로 나눴습니다. 전체 연결은 [전체 블록 다이어그램](docs/block_diagram.svg)에서 볼 수 있습니다.
+#### CPU
 
-#### 1. Control Unit
+Control Unit의 FSM이 실행 단계를 진행하고, Datapath가 레지스터 읽기, 연산, PC 갱신, Write-back을 처리합니다.
 
-명령어의 `opcode`, `funct3`, `funct7`로 제어 신호를 만들고, FSM으로 실행 단계를 진행합니다. 메모리 접근은 `READY`가 올 때까지 `MEM`에서 기다립니다.
+[![CPU 내부 구조](docs/block/cpu.svg)](docs/block/cpu.svg)
 
-![Control Unit](docs/block/1_control_unit.svg)
+#### APB Requester
 
-#### 2. Decode
+CPU 요청을 저장해 `IDLE → SETUP → ACCESS` 순서로 전송하고, 선택된 Slave의 `PRDATA`와 `PREADY`를 CPU로 돌려줍니다.
 
-ROM에서 온 `instr`로 레지스터 값을 읽고 즉치를 확장한 뒤 FF에 저장합니다.
+[![APB Requester 내부 구조](docs/block/apb_requester.svg)](docs/block/apb_requester.svg)
 
-![Decode](docs/block/2_decode.svg)
+#### APB Completer
 
-#### 3. Execute
+세 장치 모두 `PSEL & PENABLE`이면 바로 `PREADY`로 응답하고, 여기에 `PWRITE`까지 1이면 값을 씁니다.
 
-ALU가 연산과 분기 비교(`b_taken`)를 하고, 결과를 APB 요청용 `addr`과 `wdata`로 내보냅니다.
+[![APB Completer 내부 구조](docs/block/apb_completer.svg)](docs/block/apb_completer.svg)
 
-![Execute](docs/block/3_execute.svg)
-
-#### 4. Write-back
-
-`wbsrc`로 레지스터에 쓸 값을 고릅니다. Load 데이터는 `memwb` FF를 거쳐 들어옵니다.
-
-![Write-back](docs/block/4_writeback.svg)
-
-#### 5. PC
-
-`pc + 4`와 점프·분기 주소 중 하나를 골라 `exepc_next` FF에 저장하고, `pc_en`일 때 PC를 갱신합니다.
-
-![PC](docs/block/5_pc.svg)
-
-#### 6. APB FSM과 요청 레지스터
-
-CPU 요청을 FF에 저장하고 `IDLE → SETUP → ACCESS` 순서로 APB 전송을 진행합니다.
-
-![APB FSM과 요청 레지스터](docs/block/6_apb_fsm.svg)
-
-#### 7. 주소 디코더와 MUX
-
-주소로 `PSELx`와 `mux_sel`을 만들고, 선택된 Slave의 `PRDATA`와 `PREADY`를 CPU로 돌려줍니다.
-
-![주소 디코더와 MUX](docs/block/7_apb_decoder_mux.svg)
-
-#### 8. APB Slave 0~2
-
-현재 연결된 RAM, GPO, GPI입니다. Slave 3~5는 주소만 배정되어 있고 아직 연결되지 않았습니다.
-
-![APB Slave 0~2](docs/block/8_apb_slaves.svg)
-
-### APB Requester
+### APB Requester 구성
 
 | 블록 | 역할 |
 |---|---|
