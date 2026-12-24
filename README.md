@@ -25,8 +25,14 @@ flowchart LR
 
 CPU가 메모리 접근을 요청하면 APB Requester가 주소를 해석해 Slave 하나를 선택하고, 읽은 데이터와 완료 신호를 CPU에 돌려줍니다.
 
-- **요청 신호:** `PADDR`, `wdata`, `transfer`, `wreq`, `mem_control`
-- **응답 신호:** `PRDATA`, `PREADY`
+- **요청 신호:** `addr`, `wdata`, `wreq`, `rreq` (`itype`은 RAM에 직접 연결)
+- **응답 신호:** `rdata`, `READY`
+
+### 상세 블록 다이어그램
+
+현재 `rtl/` 코드를 기준으로 그린 구조입니다. 이미지를 누르면 크게 볼 수 있습니다. 회색 점선으로 표시한 Slave 3~5는 주소만 배정되어 있고 아직 연결되지 않았습니다.
+
+[![rv32i_top 블록 다이어그램](docs/block_diagram.svg)](docs/block_diagram.svg)
 
 ### APB Requester
 
