@@ -1,3 +1,9 @@
+
+https://github.com/user-attachments/assets/71c8d113-4d47-46cf-92f2-9c549f068ef4
+
+
+https://github.com/user-attachments/assets/b312c1d2-d77c-4311-9d76-251c2f836ce6
+
 # APB_FND 모듈
 
 APB 버스에 Slave 4로 연결되는 4자리 FND(7-segment) 컨트롤러입니다. 내부 시계, UART로 받은 문자, 소프트웨어가 직접 만든 폰트 중 하나를 Basys-3 FND에 표시합니다.
@@ -11,7 +17,12 @@ APB 버스에 Slave 4로 연결되는 4자리 FND(7-segment) 컨트롤러입니�
 
 Basys-3 보드에서 실제로 동작하는 모습입니다 (1분). 이미지를 누르면 영상으로 이동합니다.
 
-[![APB_FND 시연 영상](img/APB_FND_Demo_Thumbnail.jpg)](APB_FND_Demo_1min.mp4)
+
+
+https://github.com/user-attachments/assets/a69733d4-206a-4afa-a1cd-47ec447379f8
+
+
+
 
 | 시간 | 시연 | 내용 |
 |:---:|---|---|
