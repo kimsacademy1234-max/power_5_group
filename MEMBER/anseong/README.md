@@ -9,9 +9,10 @@ APB 버스에 Slave 4로 연결되는 4자리 FND(7-segment) 컨트롤러입니�
 
 ## 시연 영상
 
-Basys-3 보드에서 실제로 동작하는 모습입니다 (1분). 영상이 재생되지 않으면 [영상 파일](APB_FND_Demo_1min.mp4)을 내려받아 볼 수 있습니다.
 
-https://github.com/user-attachments/assets/a69733d4-206a-4afa-a1cd-47ec447379f8
+
+https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
+
 
 | 시간 | 시연 | 내용 |
 |:---:|---|---|
