@@ -14,12 +14,12 @@ module INSTRUCTION_MEM
 
 
 
-logic [31:0] inst_rom [0:200];
+logic [31:0] inst_rom [0:1023];
 
 // 실행 옵션 +ROM=<경로> 로 읽을 파일 지정 (없으면 기본값)
 
 	initial begin
-		$readmemh("./rv32i_inst.rom", inst_rom);
+		$readmemh("./rv32i_instr.rom", inst_rom);
 	end
 
 

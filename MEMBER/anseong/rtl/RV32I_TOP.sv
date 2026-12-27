@@ -1,29 +1,22 @@
 `timescale 1ns / 1ps
 
-//==========================================================================
-// RV32I_TOP
-//
-//   INSTRUCTION_MEM <-- pc / instr --> RV32I_CPU
-//                                         |
-//                     ADDR/wreq/transfer/write_en  |  PRDATA/PREADY
-//                                         v
-//                                   APB_REQUESTER
-//                                         |  PSELx[0] / PENABLE / PWRITE / PADDR / PWDATA
-//                                         v
-//                                      APB_RAM   (PSEL0, slave 0 : 0x1000_0xxx)
-//
-//   slave 1 : GPO (0x2000_0xxx) / slave 2 : GPI (0x2000_1xxx) / slave 4 : FND (0x2000_3xxx)
-//   slave 3, 5 (GPIO / UART) 는 아직 없으므로 PRDATA = 0, PREADY = 0 으로 묶어둠
-//==========================================================================
+
 module RV32I_TOP
 	import rv32i_pkg::*;
 (
 	input  logic       clk,
 	input  logic       rst,
 	input  logic [7:0] gpi,
-	output wire  [7:0] gpo, // active-low (CPU PRESET_n / APB PRESETn)
-	output logic [7:0] fnd_font, // active-low {dp,g,f,e,d,c,b,a}
-	output logic [3:0] fnd_com   // active-low (자리 선택)
+	output wire  [7:0] gpo, 
+	inout  wire  [7:0] gpio,       // [7:4] SW[11:8] 입력, [3:0] LED[11:8] 출력
+	output logic [7:0] fnd_font, 
+	output logic [3:0] fnd_com,
+
+	// uart 
+	input  logic 	   rx,
+	output logic 	   tx
+
+
 );
 
 
@@ -57,15 +50,11 @@ logic [31:0]      PWDATA;
 
 logic [5:0]       PREADY_SLAVE;
 logic [31:0]      PRDATA0, PRDATA1, PRDATA2, PRDATA3, PRDATA4, PRDATA5;
-logic             PREADY0,PREADY1,PREADY2,PREADY4;
+logic             PREADY0,PREADY1,PREADY2,PREADY3,PREADY4,PREADY5;
 
 
 // slave PREADY 묶음 (bit 위치 = PSELx 위치)
-assign PREADY_SLAVE = {1'b0,PREADY4,1'b0,PREADY2,PREADY1,PREADY0};
-
-// 미구현 slave
-assign PRDATA3 = '0;
-assign PRDATA5 = '0;
+assign PREADY_SLAVE = {PREADY5,PREADY4,PREADY3,PREADY2,PREADY1,PREADY0};
 
 
 
@@ -86,6 +75,9 @@ GPI U_GPI(
 	.PRDATA2  (PRDATA2)
 );
 
+//==========================================================================
+// GPI 
+//==========================================================================
 
 GPO U_GPO(
 	.PCLK     (clk),
@@ -99,6 +91,30 @@ GPO U_GPO(
 	.PRDATA1  (PRDATA1),
 	.gpo      (gpo)
 );
+
+
+//==========================================================================
+// APB SLAVE 3 : GPIO
+//==========================================================================
+apb_gpio U_APB_GPIO(
+	.PCLK     (clk),
+	.PRESETn  (rst_n),
+	.PENABLE  (PENABLE),
+	.PWRITE   (PWRITE),
+	.PWDATA   (PWDATA),
+	.PADDR    (PADDR),
+	.PSEL     (PSELx[3]),
+	.PREADY   (PREADY3),
+	.PRDATA   (PRDATA3),
+	.GPIO     (gpio)
+);
+
+
+
+
+
+
+
 
 
 //==========================================================================
@@ -119,7 +135,24 @@ APB_FND U_APB_FND(
 );
 
 
+//==========================================================================
+// APB SLAVE 5 : UART
+//==========================================================================
 
+
+apb_uart U_APB_UART(
+	.PCLK     (clk),
+	.PRESETn  (rst_n),
+	.PENABLE  (PENABLE),
+	.PWRITE   (PWRITE),
+	.PWDATA   (PWDATA),
+	.PADDR    (PADDR),
+	.PSEL     (PSELx[5]),
+	.PREADY   (PREADY5),
+	.PRDATA   (PRDATA5),
+	.tx       (tx),
+	.rx       (rx)
+);
 
 
 //==========================================================================

@@ -32,6 +32,8 @@ logic        UART_FLAG;
 logic        FND_EN; // reg
 logic        DISPLAY_EN;
 logic [7:0]	 UART_DATA;
+logic        SW_SEL;
+logic [31:0] DDR_SW;
 
 
 
@@ -99,7 +101,9 @@ module FND_COMPLETER(
 	output logic		UART_FLAG,
 
 	output logic 		FND_EN,    // reg
-	output logic 		DISPLAY_EN
+	output logic 		DISPLAY_EN,
+	output logic        SW_SEL,
+	output logic [31:0] DDR_SW     // 0x10, 소프트웨어가 디코딩한 폰트 {digit3,digit2,digit1,digit0}, active-low
 
 );
 
@@ -107,9 +111,6 @@ logic 	     FND_WRITE;
 logic [7:0]  ADDR; 
 logic [7:0]  DDR_UART;  // 0x00
 logic [7:0]  DDR_UART_STATUS; //0x04
-
-
-
 logic [7:0]  CTR; // 0x08
 
 
@@ -118,9 +119,10 @@ assign UART_DATA = DDR_UART[7:0];
 assign UART_SEL   = CTR[0];
 assign WATCH_SEL  = CTR[1];
 assign DISPLAY_EN = CTR[2]; 
+assign SW_SEL     = CTR[3];
 assign ANODE_SEL  = CTR[7:4];
 
-assign EMPTY      = DDR_UART_STATUS[3]; 
+assign EMPTY      = DDR_UART_STATUS[2]; 
 //assign FULL		  = DDR_UART_STATUS[1];   
 assign PREADY	  = FND_READY;
 
@@ -154,8 +156,9 @@ always_ff@(posedge PCLK,negedge PRESET_n)begin
 
 	if(!PRESET_n)begin
 		DDR_UART        <= 0;
-		CTR             <= 8'hf0;
+		CTR             <= 0;
 		DDR_UART_STATUS <= 0;
+		DDR_SW          <= 32'hFFFF_FFFF; // 전체 소등
 	end
 
 	else begin
@@ -165,6 +168,7 @@ always_ff@(posedge PCLK,negedge PRESET_n)begin
 					8'd0 : DDR_UART        <= PWDATA[7:0];
 					8'd4 : DDR_UART_STATUS <= PWDATA[7:0];
 					8'd8 : CTR             <= PWDATA[7:0]; 
+					8'd16: DDR_SW          <= PWDATA;
 				endcase	
 			end
 		end
@@ -207,6 +211,8 @@ module FND_CONTROLER(
 	// enable signal
 	input  logic        FND_EN,
 	input  logic        DISPLAY_EN,
+	input  logic        SW_SEL,
+	input  logic [31:0] DDR_SW,
 	// to completer 
 	output logic        FND_READY,
 	output logic [31:0] RDATA,
@@ -226,8 +232,11 @@ logic [31:0] UART_READ_DATA;
 logic [7:0] WATCH_FND_DATA;
 logic [31:0] WATCH_READ_DATA;
 
+logic [7:0] SW_FND_DATA;
+
 
 logic [1:0] FND_SEL;
+logic [2:0] FND_SEL_WATCH;
 logic [3:0] DEC_FND_COM;
 logic [6:0] msec_data;
 logic [5:0] sec_data;
@@ -267,18 +276,34 @@ mux_2x1 U_MUX_2X1_RDATA(
 );
 
 
-mux_2x1 #(
+// DDR_SW 폰트를 디코더 없이 자리별로 바로 출력
+mux_4x1 #(
 	.WIDTH(8)
-)U_MUX_2X1_WDATA(
-    .i_sel  (UART_SEL),
+)U_MUX_4X1_SW(
+    .i_sel  (FND_SEL),
+    .i_d0   (DDR_SW[7:0]),
+    .i_d1   (DDR_SW[15:8]),
+    .i_d2   (DDR_SW[23:16]),
+    .i_d3   (DDR_SW[31:24]),
+	.o_data (SW_FND_DATA)
+);
+
+
+mux_4x1 #(
+	.WIDTH(8)
+)U_MUX_4X1_FONT(
+    .i_sel  ({SW_SEL,UART_SEL}),
     .i_d0   (WATCH_FND_DATA), // WATCH
-    .i_d1   (UART_FND_DATA),
+    .i_d1   (UART_FND_DATA),  // UART
+    .i_d2   (SW_FND_DATA),    // SW
+    .i_d3   (SW_FND_DATA),    // SW
 	.o_data (fnd_font)
 );
 
 
 watch U_WATCH(
 .i_tick(tick_100hz),
+.FND_SEL(FND_SEL_WATCH),
 .*
 );
 
@@ -296,6 +321,19 @@ counter_4 U_4_COUNTER(
 	.i_reset_n (PRESET_n),
 	.o_sel     (FND_SEL)
 );
+
+
+counter_8 U_8_COUNTER(
+	
+	.tick      (tick_4khz),
+	.i_clk     (PCLK),
+	.i_reset_n (PRESET_n),
+	.o_sel     (FND_SEL_WATCH)
+);
+
+
+
+
 
 mux_2x1 #(
 	.WIDTH(4)
@@ -320,7 +358,7 @@ endmodule
 module watch (
 
 
-	input  logic [1:0] FND_SEL,
+	input  logic [2:0] FND_SEL,
 	input  logic       WATCH_SEL,
 	input  logic       i_tick,
 	input  logic       PCLK,
@@ -350,6 +388,10 @@ logic [3:0] w_hour_min_data;
 
 logic [7:0] w_hour_fnd_data;
 logic [7:0] w_sec_fnd_data;
+logic 		msec_tick;
+
+logic 		dot;
+
 
 assign msec_data =  o_wt_msec;
 assign sec_data  =  o_wt_sec;
@@ -357,10 +399,19 @@ assign min_data  =  o_wt_min;
 assign hour_data =  o_wt_hour;
 
 
+always_ff@(posedge PCLK ,negedge PRESET_n)begin
+	
+	if(!PRESET_n)begin
+		dot <= 0;
+	end
 
-
-
-
+	else begin 
+		if(msec_tick)begin
+			dot <= dot + 1;
+		end
+	end
+	
+end
 
 
 
@@ -407,27 +458,35 @@ digit_splitter#(
 
 
 
-mux_4x1 #(
+mux_8x1 #(
 	.WIDTH(4)
-)U_MUX_4X1_MSEC_SEC(
+)U_MUX_8X1_MSEC_SEC(
     .i_sel  (FND_SEL),
     .i_d0   (w_msec_digit1),
     .i_d1   (w_msec_digit10),
     .i_d2   (w_sec_digit1),
     .i_d3   (w_sec_digit10),
+    .i_d4   (4'hF),
+    .i_d5   (4'hF),
+    .i_d6   ({3'b111,dot}),
+    .i_d7   (4'hF),
 	.o_data (w_sec_msec_data)
 );
 
 
 
-mux_4x1 #(
+mux_8x1 #(
 	.WIDTH(4)
-)U_MUX_4X1_HOUR_MIN(
+)U_MUX_8X1_HOUR_MIN(
     .i_sel  (FND_SEL),
     .i_d0   (w_min_digit1),
     .i_d1   (w_min_digit10),
     .i_d2   (w_hour_digit1),
     .i_d3   (w_hour_digit10),
+    .i_d4   (4'hF),
+    .i_d5   (4'hF),
+    .i_d6   ({3'b111,dot}),
+    .i_d7   (4'hF),
 	.o_data (w_hour_min_data)
 );
 
@@ -608,7 +667,6 @@ always_comb begin
 		"7"      : CONVERT_FND = 8'hF8;
 		"8"      : CONVERT_FND = 8'h80;
 		"9"      : CONVERT_FND = 8'h90;
-
 		"A", "a" : CONVERT_FND = 8'h88;
 		"B", "b" : CONVERT_FND = 8'h83;
 		"C", "c" : CONVERT_FND = 8'hC6;
@@ -630,7 +688,6 @@ always_comb begin
 		"U", "u" : CONVERT_FND = 8'hC1;
 		"Y", "y" : CONVERT_FND = 8'h91;
 		"Z", "z" : CONVERT_FND = 8'hA4;
-
 		"-"      : CONVERT_FND = 8'hBF;
 		"_"      : CONVERT_FND = 8'hF7;
 		"="      : CONVERT_FND = 8'hB7;
@@ -663,27 +720,53 @@ output logic [1:0] o_sel
 
 );
 
-
 always_ff@(posedge i_clk or negedge i_reset_n)begin
-
 if(!i_reset_n)begin
-
 		o_sel <= 2'b00;
-
 end
-
 else begin 
-	
 	if(tick)begin
 			o_sel <= o_sel + 1;
 	end
 end
 
+end
+
+endmodule
+
+module counter_8(
+
+
+input  logic       tick,
+input  logic       i_clk,
+input  logic       i_reset_n,
+output logic [2:0] o_sel
+
+);
+
+always_ff@(posedge i_clk or negedge i_reset_n)begin
+if(!i_reset_n)begin
+		o_sel <= 3'd0;
+end
+else begin 
+	if(tick)begin
+			o_sel <= o_sel + 1;
+	end
+end
 
 end
 
-
 endmodule
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -763,6 +846,46 @@ end
 
 endmodule
 
+
+module mux_8x1 #(
+    parameter WIDTH = 8
+) (
+    input logic [2:0]       i_sel,
+    input logic [WIDTH-1:0] i_d0,
+    input logic [WIDTH-1:0] i_d1,
+    input logic [WIDTH-1:0] i_d2,
+    input logic [WIDTH-1:0] i_d3,
+    input logic [WIDTH-1:0] i_d4,
+    input logic [WIDTH-1:0] i_d5,
+    input logic [WIDTH-1:0] i_d6,
+    input logic [WIDTH-1:0] i_d7,
+	output logic  [WIDTH-1:0] o_data
+);
+
+always_comb begin
+	o_data  = 0;
+    case (i_sel)
+		3'd0 : o_data = i_d0;
+		3'd1 : o_data = i_d1;
+        3'd2 : o_data = i_d2;
+        3'd3 : o_data = i_d3;
+		3'd4 : o_data = i_d4;
+		3'd5 : o_data = i_d5;
+        3'd6 : o_data = i_d6;
+        3'd7 : o_data = i_d7;
+    endcase
+end
+
+endmodule
+
+
+
+
+
+
+
+
+
 //-----------------------------DECODER------------------------------------//
 
 module decoder_2x4 (
@@ -802,6 +925,9 @@ module fnd_decoder (
             4'h7: o_fnd_font = 8'hF8;
             4'h8: o_fnd_font = 8'h80;
             4'h9: o_fnd_font = 8'h90;
+			4'hE: o_fnd_font = 8'h7f;		
+			4'hF: o_fnd_font = 8'hff;
+
             default: o_fnd_font = 8'hC0;
         endcase
     end

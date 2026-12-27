@@ -12,10 +12,13 @@ module watch_datapath #(
     output [MSEC_BIT_WIDTH-1:0] o_wt_msec,
     output [ SEC_BIT_WIDTH-1:0] o_wt_sec,
     output [ MIN_BIT_WIDTH-1:0] o_wt_min,
-    output [HOUR_BIT_WIDTH-1:0] o_wt_hour
+    output [HOUR_BIT_WIDTH-1:0] o_wt_hour,
+	output 						msec_tick
 );
 
     wire w_tick_sec, w_tick_min, w_tick_hour;
+
+	assign msec_tick = w_tick_sec;
 
     watch_tick_counter #(
         .TIMES(100),

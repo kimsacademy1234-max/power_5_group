@@ -1,0 +1,642 @@
+
+rv32i_soc.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <main-0x8>:
+   0:	10000137          	lui	sp,0x10000
+   4:	10010113          	addi	sp,sp,256 # 10000100 <_data_lma+0xffffa20>
+
+00000008 <main>:
+
+
+
+
+
+int main(void) {
+   8:	ff010113          	addi	sp,sp,-16
+   c:	00112623          	sw	ra,12(sp)
+    int ret = SYS_ERROR;
+    int tick_count = 0; // 1sec tick count
+    unsigned int app_sel = LED_BLINK;
+
+    // system init
+    ret = sys_init();
+  10:	2e8000ef          	jal	2f8 <sys_init>
+    if (ret != SYS_OK) {
+  14:	00100793          	li	a5,1
+  18:	00f50a63          	beq	a0,a5,2c <main+0x24>
+    while(1){
+        app_uart_fnd();
+    };   // loop
+
+    return 0;
+}
+  1c:	fff00513          	li	a0,-1
+  20:	00c12083          	lw	ra,12(sp)
+  24:	01010113          	addi	sp,sp,16
+  28:	00008067          	ret
+    delay(1000);
+  2c:	3e800513          	li	a0,1000
+  30:	010000ef          	jal	40 <delay>
+void GPI_init(GPI_typedef *gpi, unsigned int control) {
+    gpi->DDR = control;
+}
+// GPO write
+void GPO_write(GPO_typedef *gpo, unsigned int wdata) {
+    gpo->ODR = wdata;
+  34:	200007b7          	lui	a5,0x20000
+  38:	0007a223          	sw	zero,4(a5) # 20000004 <_data_lma+0x1ffff924>
+        app_uart_fnd();
+  3c:	480000ef          	jal	4bc <app_uart_fnd>
+
+00000040 <delay>:
+void delay(int ms) {
+  40:	ff010113          	addi	sp,sp,-16
+    for (volatile int i = 0; i< ms*5000 ; i++) {
+  44:	00012623          	sw	zero,12(sp)
+  48:	00251713          	slli	a4,a0,0x2
+  4c:	00a70733          	add	a4,a4,a0
+  50:	00371713          	slli	a4,a4,0x3
+  54:	40a70733          	sub	a4,a4,a0
+  58:	00471713          	slli	a4,a4,0x4
+  5c:	00a70733          	add	a4,a4,a0
+  60:	00371713          	slli	a4,a4,0x3
+  64:	00c12783          	lw	a5,12(sp)
+  68:	00e7dc63          	bge	a5,a4,80 <delay+0x40>
+  6c:	00c12783          	lw	a5,12(sp)
+  70:	00178793          	addi	a5,a5,1
+  74:	00f12623          	sw	a5,12(sp)
+  78:	00c12783          	lw	a5,12(sp)
+  7c:	fee7c8e3          	blt	a5,a4,6c <delay+0x2c>
+}
+  80:	01010113          	addi	sp,sp,16
+  84:	00008067          	ret
+
+00000088 <app_led_blink>:
+void app_led_blink(unsigned int blink_time){
+  88:	ff010113          	addi	sp,sp,-16
+  8c:	00112623          	sw	ra,12(sp)
+  90:	00812423          	sw	s0,8(sp)
+  94:	00912223          	sw	s1,4(sp)
+  98:	00050413          	mv	s0,a0
+}
+// GPI read
+unsigned int GPI_read(GPI_typedef *gpi){
+    return gpi->IDR;
+  9c:	200017b7          	lui	a5,0x20001
+  a0:	0047a783          	lw	a5,4(a5) # 20001004 <_data_lma+0x20000924>
+    gpo->ODR = wdata;
+  a4:	200004b7          	lui	s1,0x20000
+  a8:	00f4a223          	sw	a5,4(s1) # 20000004 <_data_lma+0x1ffff924>
+        delay(blink_time);
+  ac:	f95ff0ef          	jal	40 <delay>
+    gpo->ODR = wdata;
+  b0:	0004a223          	sw	zero,4(s1)
+        delay(blink_time);
+  b4:	00040513          	mv	a0,s0
+  b8:	f89ff0ef          	jal	40 <delay>
+}
+  bc:	00c12083          	lw	ra,12(sp)
+  c0:	00812403          	lw	s0,8(sp)
+  c4:	00412483          	lw	s1,4(sp)
+  c8:	01010113          	addi	sp,sp,16
+  cc:	00008067          	ret
+
+000000d0 <app_ASCII_Decoder>:
+		if(dec_in == '0')		  		   return      0xC0;
+  d0:	fd350513          	addi	a0,a0,-45
+  d4:	0ff57713          	zext.b	a4,a0
+  d8:	04d00793          	li	a5,77
+  dc:	00e7ec63          	bltu	a5,a4,f4 <app_ASCII_Decoder+0x24>
+  e0:	00271513          	slli	a0,a4,0x2
+  e4:	5a800793          	li	a5,1448
+  e8:	00f50533          	add	a0,a0,a5
+  ec:	00052783          	lw	a5,0(a0)
+  f0:	00078067          	jr	a5
+		if(dec_in == '-')   			   return      0xBF;
+  f4:	0f700513          	li	a0,247
+  f8:	00008067          	ret
+		if(dec_in == '1')		  		   return      0xF9;
+  fc:	0f900513          	li	a0,249
+ 100:	00008067          	ret
+		if(dec_in == '2')		  		   return      0xA4;
+ 104:	0a400513          	li	a0,164
+ 108:	00008067          	ret
+		if(dec_in == '3')		  		   return      0xB0;
+ 10c:	0b000513          	li	a0,176
+ 110:	00008067          	ret
+		if(dec_in == '4')		  		   return      0x99;
+ 114:	09900513          	li	a0,153
+ 118:	00008067          	ret
+		if(dec_in == '5')		  		   return      0x92;
+ 11c:	09200513          	li	a0,146
+ 120:	00008067          	ret
+		if(dec_in == '6')		  		   return      0x82;
+ 124:	08200513          	li	a0,130
+ 128:	00008067          	ret
+		if(dec_in == '7')		  		   return      0xF8;
+ 12c:	0f800513          	li	a0,248
+ 130:	00008067          	ret
+		if(dec_in == '8')		  		   return      0x80;
+ 134:	08000513          	li	a0,128
+ 138:	00008067          	ret
+		if(dec_in == '9')		  		   return      0x90;
+ 13c:	09000513          	li	a0,144
+ 140:	00008067          	ret
+		if(dec_in == 'A' || dec_in == 'a') return	   0x88;
+ 144:	08800513          	li	a0,136
+ 148:	00008067          	ret
+		if(dec_in == 'B' || dec_in == 'b') return	   0x83;
+ 14c:	08300513          	li	a0,131
+ 150:	00008067          	ret
+		if(dec_in == 'C' || dec_in == 'c') return	   0xC6;
+ 154:	0c600513          	li	a0,198
+ 158:	00008067          	ret
+		if(dec_in == 'D' || dec_in == 'd') return	   0xA1;
+ 15c:	0a100513          	li	a0,161
+ 160:	00008067          	ret
+		if(dec_in == 'E' || dec_in == 'e') return	   0x86;
+ 164:	08600513          	li	a0,134
+ 168:	00008067          	ret
+		if(dec_in == 'F' || dec_in == 'f') return	   0x8E;
+ 16c:	08e00513          	li	a0,142
+ 170:	00008067          	ret
+		if(dec_in == 'G' || dec_in == 'g') return	   0xC2;
+ 174:	0c200513          	li	a0,194
+ 178:	00008067          	ret
+		if(dec_in == 'H' || dec_in == 'h') return	   0x89;
+ 17c:	08900513          	li	a0,137
+ 180:	00008067          	ret
+		if(dec_in == 'I' || dec_in == 'i') return	   0xCF;
+ 184:	0cf00513          	li	a0,207
+ 188:	00008067          	ret
+		if(dec_in == 'J' || dec_in == 'j') return	   0xE1;
+ 18c:	0e100513          	li	a0,225
+ 190:	00008067          	ret
+		if(dec_in == 'L' || dec_in == 'l') return	   0xC7;
+ 194:	0c700513          	li	a0,199
+ 198:	00008067          	ret
+		if(dec_in == 'N' || dec_in == 'n') return	   0xAB;
+ 19c:	0ab00513          	li	a0,171
+ 1a0:	00008067          	ret
+		if(dec_in == 'O' || dec_in == 'o') return	   0xA3;
+ 1a4:	0a300513          	li	a0,163
+ 1a8:	00008067          	ret
+		if(dec_in == 'P' || dec_in == 'p') return	   0x8C;
+ 1ac:	08c00513          	li	a0,140
+ 1b0:	00008067          	ret
+		if(dec_in == 'Q' || dec_in == 'q') return	   0x98;
+ 1b4:	09800513          	li	a0,152
+ 1b8:	00008067          	ret
+		if(dec_in == 'R' || dec_in == 'r') return	   0xAF;
+ 1bc:	0af00513          	li	a0,175
+ 1c0:	00008067          	ret
+		if(dec_in == 'S' || dec_in == 's') return	   0x92;
+ 1c4:	09200513          	li	a0,146
+ 1c8:	00008067          	ret
+		if(dec_in == 'T' || dec_in == 't') return	   0x87;
+ 1cc:	08700513          	li	a0,135
+ 1d0:	00008067          	ret
+		if(dec_in == 'U' || dec_in == 'u') return	   0xC1;
+ 1d4:	0c100513          	li	a0,193
+ 1d8:	00008067          	ret
+		if(dec_in == 'Y' || dec_in == 'y') return	   0x91;
+ 1dc:	09100513          	li	a0,145
+ 1e0:	00008067          	ret
+		if(dec_in == 'Z' || dec_in == 'z') return	   0xA4;
+ 1e4:	0a400513          	li	a0,164
+ 1e8:	00008067          	ret
+		if(dec_in == '-')   			   return      0xBF;
+ 1ec:	0bf00513          	li	a0,191
+ 1f0:	00008067          	ret
+		if(dec_in == '=')   			   return      0xB7;
+ 1f4:	0b700513          	li	a0,183
+ 1f8:	00008067          	ret
+		if(dec_in == '.')   			   return      0x7F;
+ 1fc:	07f00513          	li	a0,127
+ 200:	00008067          	ret
+		if(dec_in == '?')   			   return      0xAC;
+ 204:	0ac00513          	li	a0,172
+ 208:	00008067          	ret
+unsigned char app_ASCII_Decoder(unsigned char dec_in){
+ 20c:	0c000513          	li	a0,192
+}
+ 210:	00008067          	ret
+
+00000214 <app_ASCII_SENDER>:
+unsigned int app_ASCII_SENDER(unsigned int data){
+ 214:	ff010113          	addi	sp,sp,-16
+ 218:	00112623          	sw	ra,12(sp)
+ 21c:	00812423          	sw	s0,8(sp)
+ 220:	00912223          	sw	s1,4(sp)
+ 224:	01212023          	sw	s2,0(sp)
+ 228:	00050493          	mv	s1,a0
+		font =   (app_ASCII_Decoder(data >> 24 ) << 24)
+ 22c:	01855513          	srli	a0,a0,0x18
+ 230:	ea1ff0ef          	jal	d0 <app_ASCII_Decoder>
+ 234:	00050413          	mv	s0,a0
+				|(app_ASCII_Decoder(data >> 16) << 16)
+ 238:	0104d513          	srli	a0,s1,0x10
+ 23c:	0ff57513          	zext.b	a0,a0
+ 240:	e91ff0ef          	jal	d0 <app_ASCII_Decoder>
+		font =   (app_ASCII_Decoder(data >> 24 ) << 24)
+ 244:	01841413          	slli	s0,s0,0x18
+				|(app_ASCII_Decoder(data >> 16) << 16)
+ 248:	01051513          	slli	a0,a0,0x10
+ 24c:	00a46433          	or	s0,s0,a0
+				|(app_ASCII_Decoder(data >> 8 ) << 8) 
+ 250:	0084d513          	srli	a0,s1,0x8
+ 254:	0ff57513          	zext.b	a0,a0
+ 258:	e79ff0ef          	jal	d0 <app_ASCII_Decoder>
+ 25c:	00050913          	mv	s2,a0
+				|(app_ASCII_Decoder(data)); 
+ 260:	0ff4f513          	zext.b	a0,s1
+ 264:	e6dff0ef          	jal	d0 <app_ASCII_Decoder>
+				|(app_ASCII_Decoder(data >> 8 ) << 8) 
+ 268:	00891913          	slli	s2,s2,0x8
+				|(app_ASCII_Decoder(data)); 
+ 26c:	00856533          	or	a0,a0,s0
+}
+ 270:	00a96533          	or	a0,s2,a0
+ 274:	00c12083          	lw	ra,12(sp)
+ 278:	00812403          	lw	s0,8(sp)
+ 27c:	00412483          	lw	s1,4(sp)
+ 280:	00012903          	lw	s2,0(sp)
+ 284:	01010113          	addi	sp,sp,16
+ 288:	00008067          	ret
+
+0000028c <GPO_init>:
+    ret = gpo->DDR;
+ 28c:	00052783          	lw	a5,0(a0)
+    if (ret != 0x00) 
+ 290:	00079863          	bnez	a5,2a0 <GPO_init+0x14>
+    gpo->DDR = control;
+ 294:	00b52023          	sw	a1,0(a0)
+    return SYS_OK;
+ 298:	00100513          	li	a0,1
+ 29c:	00008067          	ret
+        return SYS_ERROR;
+ 2a0:	fff00513          	li	a0,-1
+}
+ 2a4:	00008067          	ret
+
+000002a8 <GPI_init>:
+    gpi->DDR = control;
+ 2a8:	00b52023          	sw	a1,0(a0)
+}
+ 2ac:	00008067          	ret
+
+000002b0 <GPO_write>:
+    gpo->ODR = wdata;
+ 2b0:	00b52223          	sw	a1,4(a0)
+}
+ 2b4:	00008067          	ret
+
+000002b8 <GPI_read>:
+    return gpi->IDR;
+ 2b8:	00452503          	lw	a0,4(a0)
+}
+ 2bc:	00008067          	ret
+
+000002c0 <FND_init>:
+}
+unsigned int FND_uart_ddr_read(FND_typedef *fnd){
+	return fnd->DDR_UART;
+}
+unsigned int FND_ctr_read(FND_typedef *fnd){
+	return fnd->CTR; 
+ 2c0:	200037b7          	lui	a5,0x20003
+ 2c4:	0087a783          	lw	a5,8(a5) # 20003008 <_data_lma+0x20002928>
+		if(ret!=0x00) return SYS_ERROR;
+ 2c8:	fff00513          	li	a0,-1
+ 2cc:	00078463          	beqz	a5,2d4 <FND_init+0x14>
+}
+ 2d0:	00008067          	ret
+	return fnd->DDR_UART_STATUS;
+ 2d4:	200037b7          	lui	a5,0x20003
+ 2d8:	0047a783          	lw	a5,4(a5) # 20003004 <_data_lma+0x20002924>
+		if(ret!=0x00) return SYS_ERROR;
+ 2dc:	fe079ae3          	bnez	a5,2d0 <FND_init+0x10>
+	return fnd->DDR_UART;
+ 2e0:	200037b7          	lui	a5,0x20003
+ 2e4:	0007a503          	lw	a0,0(a5) # 20003000 <_data_lma+0x20002920>
+		return SYS_OK;
+ 2e8:	00a03533          	snez	a0,a0
+ 2ec:	40a00533          	neg	a0,a0
+ 2f0:	00156513          	ori	a0,a0,1
+ 2f4:	00008067          	ret
+
+000002f8 <sys_init>:
+int sys_init(void) {
+ 2f8:	ff010113          	addi	sp,sp,-16
+ 2fc:	00112623          	sw	ra,12(sp)
+    ret = gpo->DDR;
+ 300:	200007b7          	lui	a5,0x20000
+ 304:	0007a783          	lw	a5,0(a5) # 20000000 <_data_lma+0x1ffff920>
+    if (ret != 0x00) 
+ 308:	00079863          	bnez	a5,318 <sys_init+0x20>
+    gpo->DDR = control;
+ 30c:	200007b7          	lui	a5,0x20000
+ 310:	0ff00713          	li	a4,255
+ 314:	00e7a023          	sw	a4,0(a5) # 20000000 <_data_lma+0x1ffff920>
+    gpi->DDR = control;
+ 318:	200017b7          	lui	a5,0x20001
+ 31c:	0ff00713          	li	a4,255
+ 320:	00e7a023          	sw	a4,0(a5) # 20001000 <_data_lma+0x20000920>
+	ret = FND_init();
+ 324:	f9dff0ef          	jal	2c0 <FND_init>
+}
+ 328:	00c12083          	lw	ra,12(sp)
+ 32c:	01010113          	addi	sp,sp,16
+ 330:	00008067          	ret
+
+00000334 <FND_uart_status_read>:
+	return fnd->DDR_UART_STATUS;
+ 334:	00452503          	lw	a0,4(a0)
+}
+ 338:	00008067          	ret
+
+0000033c <FND_uart_ddr_read>:
+	return fnd->DDR_UART;
+ 33c:	00052503          	lw	a0,0(a0)
+}
+ 340:	00008067          	ret
+
+00000344 <FND_ctr_read>:
+	return fnd->CTR; 
+ 344:	00852503          	lw	a0,8(a0)
+}
+ 348:	00008067          	ret
+
+0000034c <FND_idr_read>:
+
+unsigned int FND_idr_read(FND_typedef *fnd){
+	return fnd->IDR;
+ 34c:	00c52503          	lw	a0,12(a0)
+}
+ 350:	00008067          	ret
+
+00000354 <FND_ctr_write>:
+
+// fnd : write operation 
+
+void FND_ctr_write(FND_typedef *fnd, unsigned int control){
+	fnd->CTR = control;
+ 354:	00b52423          	sw	a1,8(a0)
+}
+ 358:	00008067          	ret
+
+0000035c <FND_ddr_write>:
+void FND_ddr_write(FND_typedef *fnd, unsigned int wdata) {
+    fnd->DDR_UART= wdata;
+ 35c:	00b52023          	sw	a1,0(a0)
+}
+ 360:	00008067          	ret
+
+00000364 <FND_uart_status_write>:
+
+void FND_uart_status_write(FND_typedef *fnd, unsigned int wdata){
+	fnd->DDR_UART_STATUS = wdata;
+ 364:	00b52223          	sw	a1,4(a0)
+}
+ 368:	00008067          	ret
+
+0000036c <FND_sw_write>:
+
+
+void FND_sw_write(FND_typedef *fnd, unsigned int wdata){
+	fnd->DDR_SW = wdata;
+ 36c:	00b52823          	sw	a1,16(a0)
+}
+ 370:	00008067          	ret
+
+00000374 <UART_putc>:
+
+//--------------------------uart ---------------------------------//
+
+void UART_putc(UART_typedef *uart, unsigned char c) {
+    // check tx_full
+    while((uart->STS&TX_FULL)); // if tx_fifo full then to wait
+ 374:	00052783          	lw	a5,0(a0)
+ 378:	0027f793          	andi	a5,a5,2
+ 37c:	fe079ce3          	bnez	a5,374 <UART_putc>
+    uart->TXD = (unsigned int)c;
+ 380:	00b52223          	sw	a1,4(a0)
+}
+ 384:	00008067          	ret
+
+00000388 <UART_put2>:
+
+void UART_put2(UART_typedef *uart, unsigned short data){
+ 388:	ff010113          	addi	sp,sp,-16
+ 38c:	00112623          	sw	ra,12(sp)
+ 390:	00812423          	sw	s0,8(sp)
+ 394:	00912223          	sw	s1,4(sp)
+ 398:	00050493          	mv	s1,a0
+ 39c:	00058413          	mv	s0,a1
+	for(int i = 8; i>=0; i -=8)
+		UART_putc(uart,(unsigned char)(data >> i));
+ 3a0:	0085d593          	srli	a1,a1,0x8
+ 3a4:	fd1ff0ef          	jal	374 <UART_putc>
+ 3a8:	0ff47593          	zext.b	a1,s0
+ 3ac:	00048513          	mv	a0,s1
+ 3b0:	fc5ff0ef          	jal	374 <UART_putc>
+}
+ 3b4:	00c12083          	lw	ra,12(sp)
+ 3b8:	00812403          	lw	s0,8(sp)
+ 3bc:	00412483          	lw	s1,4(sp)
+ 3c0:	01010113          	addi	sp,sp,16
+ 3c4:	00008067          	ret
+
+000003c8 <UART_put4>:
+
+void UART_put4(UART_typedef *uart, unsigned int data){
+ 3c8:	fe010113          	addi	sp,sp,-32
+ 3cc:	00112e23          	sw	ra,28(sp)
+ 3d0:	00812c23          	sw	s0,24(sp)
+ 3d4:	00912a23          	sw	s1,20(sp)
+ 3d8:	01212823          	sw	s2,16(sp)
+ 3dc:	01312623          	sw	s3,12(sp)
+ 3e0:	00050913          	mv	s2,a0
+ 3e4:	00058493          	mv	s1,a1
+	for(int i = 24; i>=0; i -=8)
+ 3e8:	01800413          	li	s0,24
+ 3ec:	ff800993          	li	s3,-8
+		UART_putc(uart,(unsigned char)(data >> i));
+ 3f0:	0084d5b3          	srl	a1,s1,s0
+ 3f4:	0ff5f593          	zext.b	a1,a1
+ 3f8:	00090513          	mv	a0,s2
+ 3fc:	f79ff0ef          	jal	374 <UART_putc>
+	for(int i = 24; i>=0; i -=8)
+ 400:	ff840413          	addi	s0,s0,-8
+ 404:	ff3416e3          	bne	s0,s3,3f0 <UART_put4+0x28>
+}
+ 408:	01c12083          	lw	ra,28(sp)
+ 40c:	01812403          	lw	s0,24(sp)
+ 410:	01412483          	lw	s1,20(sp)
+ 414:	01012903          	lw	s2,16(sp)
+ 418:	00c12983          	lw	s3,12(sp)
+ 41c:	02010113          	addi	sp,sp,32
+ 420:	00008067          	ret
+
+00000424 <app_push_display>:
+void app_push_display(unsigned int string){
+ 424:	ff010113          	addi	sp,sp,-16
+ 428:	00112623          	sw	ra,12(sp)
+ 42c:	00812423          	sw	s0,8(sp)
+ 430:	00912223          	sw	s1,4(sp)
+ 434:	00050413          	mv	s0,a0
+	fnd->CTR = control;
+ 438:	200034b7          	lui	s1,0x20003
+ 43c:	0fc00793          	li	a5,252
+ 440:	00f4a423          	sw	a5,8(s1) # 20003008 <_data_lma+0x20002928>
+		FND_sw_write(FND,app_ASCII_SENDER(string));
+ 444:	dd1ff0ef          	jal	214 <app_ASCII_SENDER>
+	fnd->DDR_SW = wdata;
+ 448:	00a4a823          	sw	a0,16(s1)
+		UART_put4(UART0,string);
+ 44c:	00040593          	mv	a1,s0
+ 450:	20004537          	lui	a0,0x20004
+ 454:	f75ff0ef          	jal	3c8 <UART_put4>
+		UART_put2(UART0,'\r\n');
+ 458:	000015b7          	lui	a1,0x1
+ 45c:	d0a58593          	addi	a1,a1,-758 # d0a <_data_lma+0x62a>
+ 460:	20004537          	lui	a0,0x20004
+ 464:	f25ff0ef          	jal	388 <UART_put2>
+}
+ 468:	00c12083          	lw	ra,12(sp)
+ 46c:	00812403          	lw	s0,8(sp)
+ 470:	00412483          	lw	s1,4(sp)
+ 474:	01010113          	addi	sp,sp,16
+ 478:	00008067          	ret
+
+0000047c <UART_getc>:
+
+
+unsigned char UART_getc(UART_typedef *uart) {
+    while((uart->STS&RX_EMPTY)); // if rx_fifo empty then to wait
+ 47c:	00052783          	lw	a5,0(a0) # 20004000 <_data_lma+0x20003920>
+ 480:	0047f793          	andi	a5,a5,4
+ 484:	fe079ce3          	bnez	a5,47c <UART_getc>
+    return (unsigned char) uart->RXD;
+ 488:	00852503          	lw	a0,8(a0)
+}
+ 48c:	0ff57513          	zext.b	a0,a0
+ 490:	00008067          	ret
+
+00000494 <app_uart_loopback>:
+void app_uart_loopback(void){
+ 494:	ff010113          	addi	sp,sp,-16
+ 498:	00112623          	sw	ra,12(sp)
+    read_uart = UART_getc(UART0);
+ 49c:	20004537          	lui	a0,0x20004
+ 4a0:	fddff0ef          	jal	47c <UART_getc>
+ 4a4:	00050593          	mv	a1,a0
+    UART_putc(UART0,read_uart);
+ 4a8:	20004537          	lui	a0,0x20004
+ 4ac:	ec9ff0ef          	jal	374 <UART_putc>
+}
+ 4b0:	00c12083          	lw	ra,12(sp)
+ 4b4:	01010113          	addi	sp,sp,16
+ 4b8:	00008067          	ret
+
+000004bc <app_uart_fnd>:
+void app_uart_fnd(void){
+ 4bc:	fd010113          	addi	sp,sp,-48
+ 4c0:	02112623          	sw	ra,44(sp)
+ 4c4:	02812423          	sw	s0,40(sp)
+ 4c8:	02912223          	sw	s1,36(sp)
+ 4cc:	03212023          	sw	s2,32(sp)
+ 4d0:	01312e23          	sw	s3,28(sp)
+ 4d4:	01412c23          	sw	s4,24(sp)
+ 4d8:	01512a23          	sw	s5,20(sp)
+ 4dc:	01612823          	sw	s6,16(sp)
+ 4e0:	01712623          	sw	s7,12(sp)
+ 4e4:	01812423          	sw	s8,8(sp)
+		unsigned int show_push = 1; 
+ 4e8:	00100413          	li	s0,1
+    return gpi->IDR;
+ 4ec:	20001a37          	lui	s4,0x20001
+	fnd->CTR = control;
+ 4f0:	200034b7          	lui	s1,0x20003
+					show_push = 1; 
+ 4f4:	00100b93          	li	s7,1
+
+unsigned int UART_status(UART_typedef *uart){
+	return uart->STS;
+ 4f8:	20004937          	lui	s2,0x20004
+						UART_put2(UART0,'\r\n');
+ 4fc:	00001ab7          	lui	s5,0x1
+ 500:	d0aa8a93          	addi	s5,s5,-758 # d0a <_data_lma+0x62a>
+ 504:	00000b13          	li	s6,0
+						 app_push_display('push');
+ 508:	70757c37          	lui	s8,0x70757
+ 50c:	368c0c13          	addi	s8,s8,872 # 70757368 <_data_lma+0x70756c88>
+ 510:	0080006f          	j	518 <app_uart_fnd+0x5c>
+ 514:	000b0413          	mv	s0,s6
+    return gpi->IDR;
+ 518:	004a2783          	lw	a5,4(s4) # 20001004 <_data_lma+0x20000924>
+			unsigned int gpi = (GPI_read(GPIB) & 0xF7);
+ 51c:	0f77f993          	andi	s3,a5,247
+			if(gpi & GPI_UART_ENABLE){
+ 520:	0017f793          	andi	a5,a5,1
+ 524:	06078863          	beqz	a5,594 <app_uart_fnd+0xd8>
+					if(show_push){
+ 528:	04041063          	bnez	s0,568 <app_uart_fnd+0xac>
+	return uart->STS;
+ 52c:	00092783          	lw	a5,0(s2) # 20004000 <_data_lma+0x20003920>
+					if(!(sts & RX_EMPTY)){
+ 530:	0047f413          	andi	s0,a5,4
+ 534:	fe0410e3          	bnez	s0,514 <app_uart_fnd+0x58>
+	fnd->CTR = control;
+ 538:	0134a423          	sw	s3,8(s1) # 20003008 <_data_lma+0x20002928>
+	fnd->DDR_UART_STATUS = wdata;
+ 53c:	00f4a223          	sw	a5,4(s1)
+						FND_ddr_write(FND,UART_getc(UART0));
+ 540:	00090513          	mv	a0,s2
+ 544:	f39ff0ef          	jal	47c <UART_getc>
+    fnd->DDR_UART= wdata;
+ 548:	00a4a023          	sw	a0,0(s1)
+	return fnd->IDR;
+ 54c:	00c4a583          	lw	a1,12(s1)
+						UART_put4(UART0,FND_idr_read(FND));
+ 550:	00090513          	mv	a0,s2
+ 554:	e75ff0ef          	jal	3c8 <UART_put4>
+						UART_put2(UART0,'\r\n');
+ 558:	000a8593          	mv	a1,s5
+ 55c:	00090513          	mv	a0,s2
+ 560:	e29ff0ef          	jal	388 <UART_put2>
+ 564:	fb5ff06f          	j	518 <app_uart_fnd+0x5c>
+						 app_push_display('push');
+ 568:	000c0513          	mv	a0,s8
+ 56c:	eb9ff0ef          	jal	424 <app_push_display>
+						 delay(500);                               // push 보여주는 시간
+ 570:	1f400513          	li	a0,500
+ 574:	acdff0ef          	jal	40 <delay>
+	return uart->STS;
+ 578:	00092783          	lw	a5,0(s2)
+	fnd->CTR = control;
+ 57c:	0134a423          	sw	s3,8(s1)
+	fnd->DDR_UART_STATUS = wdata;
+ 580:	00f4a223          	sw	a5,4(s1)
+						 if(sts & RX_EMPTY) FND_ddr_write(FND,0);  // EMPTY=1 에서 0x00 에 쓰면 empt 표시 (2초)
+ 584:	0047f793          	andi	a5,a5,4
+ 588:	fa0782e3          	beqz	a5,52c <app_uart_fnd+0x70>
+    fnd->DDR_UART= wdata;
+ 58c:	0004a023          	sw	zero,0(s1)
+}
+ 590:	f9dff06f          	j	52c <app_uart_fnd+0x70>
+	fnd->CTR = control;
+ 594:	0134a423          	sw	s3,8(s1)
+					show_push = 1; 
+ 598:	000b8413          	mv	s0,s7
+}
+ 59c:	f7dff06f          	j	518 <app_uart_fnd+0x5c>
+
+000005a0 <UART_status>:
+	return uart->STS;
+ 5a0:	00052503          	lw	a0,0(a0) # 20004000 <_data_lma+0x20003920>
+}
+ 5a4:	00008067          	ret
