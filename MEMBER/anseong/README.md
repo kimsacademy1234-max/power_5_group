@@ -7,6 +7,19 @@ APB 버스에 Slave 4로 연결되는 4자리 FND(7-segment) 컨트롤러입니�
 - **RTL:** [`rtl/APB_FND.sv`](rtl/APB_FND.sv), [`rtl/watch_datapath.v`](rtl/watch_datapath.v)
 - **C 코드:** [`sw/rv32i_soc.c`](sw/rv32i_soc.c)
 
+## 시연 영상
+
+Basys-3 보드에서 실제로 동작하는 모습입니다 (1분). 이미지를 누르면 영상으로 이동합니다.
+
+[![APB_FND 시연 영상](img/APB_FND_Demo_Thumbnail.jpg)](APB_FND_Demo_1min.mp4)
+
+| 시간 | 시연 | 내용 |
+|:---:|---|---|
+| 0:00 | GPI-Controlled FND Display | 스위치로 자리별 / 전체 화면을 끄고 켜기, UART 문자 ↔ 시계, 초 . 1/100초 ↔ 시 . 분 전환 |
+| 0:17 | UART-to-FND Character Display | UART 모드 진입 시 `PUSH` → `empt` 표시, PC에서 보낸 문자를 FND에 표시 |
+| 0:33 | Real-Time Clock with UART Output | FND에 시계를 표시하면서 1초마다 PC 터미널로 시간 전송 |
+| 0:44 | RX FIFO Buffering | 시계 모드에서 받은 문자를 RX FIFO에 보관했다가 SW0을 켜면 FND에 표시 |
+
 ## 블록도
 
 ### 전체 구조
@@ -260,7 +273,7 @@ sec       = (watch_idr >> 8) & 0xFF;
 
 ## 검증
 
-Verilator 시뮬레이션으로 확인한 결과입니다. 보드 동작 결과는 포함하지 않습니다.
+Verilator 시뮬레이션으로 확인한 결과입니다. 보드 동작은 [시연 영상](#시연-영상)에서 볼 수 있습니다.
 
 **`APB_FND` 단독**
 
@@ -291,7 +304,8 @@ UART 모드 시나리오는 시간을 줄이려고 부팅 직후의 `delay(1000)
 
 ```text
 anseong/
-├── img/                     # 블록도
+├── APB_FND_Demo_1min.mp4    # 보드 시연 영상 (1분)
+├── img/                     # 블록도, 영상 썸네일
 ├── rtl/
 │   ├── RV32I_TOP.sv         # 최상위: CPU, ROM, APB 장치 연결
 │   ├── RV32I_CPU.sv         # RV32I CPU
