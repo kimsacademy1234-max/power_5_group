@@ -1,4 +1,3 @@
-/* Type your code here, or load an example. */
  // RAM : base address 0x1000_0000
  // GPI : base address 0x2000_1000
 // GPIO : base address 0x2000_2000
@@ -157,7 +156,7 @@ int main(void) {
 void delay(int ms) {
     // no op, 100Mhz, CPI = 4
     int temp = 0;
-    for (volatile int i = 0; i< ms*5000 ; i++) {
+    for (volatile int i = 0; i< ms*3030 ; i++) {
             temp++;
     }
 }
@@ -208,7 +207,9 @@ void app_uart_fnd(void){
 						 if(sts & RX_EMPTY) FND_ddr_write(FND,0);  // EMPTY=1 에서 0x00 에 쓰면 empt 표시 (2초)
 					}
 
+					FND_ctr_write(FND,gpi);
 					sts = UART_status(UART0);
+
 					if(!(sts & RX_EMPTY)){
 						FND_ctr_write(FND,gpi);
 						FND_uart_status_write(FND,sts);
