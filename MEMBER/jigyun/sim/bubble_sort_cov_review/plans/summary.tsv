@@ -1,0 +1,8 @@
+case	name	n	comparisons	swaps	array_reads	array_writes
+1	unsorted	16	120	67	374	150
+2	ascending	16	120	0	240	16
+3	descending	16	120	120	480	256
+4	duplicates	16	120	60	360	136
+5	signed	16	120	51	342	118
+6	signed_edges	16	120	95	430	206
+7	stress32	32	496	496	1984	1024

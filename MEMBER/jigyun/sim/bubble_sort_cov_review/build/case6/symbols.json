@@ -1,0 +1,23 @@
+{
+  "labels": {
+    "_start": 0,
+    "done": 44,
+    "main": 48,
+    "init_loop": 72,
+    "signed_high": 104,
+    "signed_low": 120,
+    "value_ready": 132,
+    "init_done": 148,
+    "bubble_sort": 180,
+    "outer": 216,
+    "inner": 232,
+    "compare_pair": 256,
+    "no_swap": 272,
+    "inner_done": 280,
+    "sort_done": 288,
+    "swap": 320,
+    "RAM_ReadWord": 412,
+    "RAM_WriteWord": 432
+  },
+  "code_words": 113
+}
