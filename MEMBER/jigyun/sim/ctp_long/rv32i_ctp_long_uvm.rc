@@ -1,0 +1,123 @@
+Magic 271485
+Revision Verdi_W-2024.09-SP2
+
+; Unified CTP UVM: DUT + analysis-port event counters
+viewPort 0 25 1278 1212 260 100
+openDirFile -d / "" "wave.fsdb"
+signalSpacing 5
+zoom 0.000000 1400000.000000
+cursor 0.000000
+marker 0.000000
+top 0
+markerPos 0
+
+COMPLEX_EVENT_BEGIN
+
+COMPLEX_EVENT_END
+
+curSTATUS ByChange
+
+addGroup "System / Fetch"
+activeDirFile "" "wave.fsdb"
+addSignal -h 25 /tb_ctp_long_uvm/clk
+addSignal -h 25 /tb_ctp_long_uvm/rst_n
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/instr_addr[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/instr[31:0]
+addGroup "Control Unit"
+addSignal -h 25 -UNSIGNED -BIN /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_CONTROL_UNIT/c_state[2:0]
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/rf_we
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/alusrc
+addSignal -h 25 -UNSIGNED -BIN /tb_ctp_long_uvm/dut/U_RV32I_CPU/alu_control[3:0]
+addGroup "ALU / Writeback"
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_ALU/in1[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_ALU/in2[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/alu_result[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/wb_mux[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/WA[4:0]
+addGroup "Operand Registers"
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/RD1[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/RD2[31:0]
+addSignal -h 25 -UNSIGNED /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/RA1[4:0]
+addSignal -h 25 -UNSIGNED /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/RA2[4:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[7][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[5][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[6][31:0]
+addGroup "Selected Register Results"
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[11][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[12][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[13][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[14][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[15][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[16][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[17][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[18][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[19][31:0]
+addGroup "UVM / Analysis Port Events"
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/trace_cycle
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/trace_id
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_pc[31:0]
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/mon_in_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/scb_rx_in_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/mon_out_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/scb_rx_out_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/scb_check_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/cov_sample_count
+addSignal -h 25 /tb_ctp_long_uvm/obs_if/trace_pass
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_a[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_b[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_expected[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_actual[31:0]
+addGroup "APB Requester / RAM"
+addSignal -h 25 /tb_ctp_long_uvm/dut/wreq
+addSignal -h 25 /tb_ctp_long_uvm/dut/rreq
+addSignal -h 25 -UNSIGNED -BIN /tb_ctp_long_uvm/dut/PSELx[5:0]
+addSignal -h 25 /tb_ctp_long_uvm/dut/PENABLE
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/PADDR[31:0]
+addSignal -h 25 /tb_ctp_long_uvm/dut/PWRITE
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/PWDATA[31:0]
+addSignal -h 25 -UNSIGNED -BIN /tb_ctp_long_uvm/dut/PREADY[5:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/PRDATA0[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/rdata[31:0]
+addGroup "Branch / Jump"
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/branch
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/b_taken
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/jal
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/jalr
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/obs_if/trace_next_pc[31:0]
+
+activeDirFile "" "wave.fsdb"
+
+
+addGroup "Long transfer / target marker"
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/branch
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/b_taken
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/jal
+addSignal -h 25 /tb_ctp_long_uvm/dut/U_RV32I_CPU/jalr
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[21][31:0]
+
+GETSIGNALFORM_SCOPE_HIERARCHY_BEGIN
+getSignalForm close
+
+"/tb_ctp_long_uvm"
+"/tb_ctp_long_uvm/obs_if"
+"/tb_ctp_long_uvm/dut"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_CONTROL_UNIT"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_ALU"
+
+SCOPE_LIST_BEGIN
+"/tb_ctp_long_uvm"
+"/tb_ctp_long_uvm/obs_if"
+"/tb_ctp_long_uvm/dut"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_CONTROL_UNIT"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE"
+"/tb_ctp_long_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_ALU"
+SCOPE_LIST_END
+
+GETSIGNALFORM_SCOPE_HIERARCHY_END
