@@ -24,7 +24,7 @@ RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코�
 
 ## 시연 영상
 
-### GPIO
+### 1. GPIO
 
 | LED 순차 점등 (SW11 ON) | LED 토글 (SW10 ON) |
 |:---:|:---:|
@@ -33,7 +33,7 @@ RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코�
 
 
 
-### UART
+### 2. UART
 
 | PC 터미널 화면 | 보드 + PC 터미널 |
 |:---:|:---:|
@@ -43,7 +43,7 @@ RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코�
 
 
 
-### FND
+### 3. FND
 
 https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 
