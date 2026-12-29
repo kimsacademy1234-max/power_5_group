@@ -1,0 +1,66 @@
+Magic 271485
+Revision Verdi_W-2024.09-SP2
+
+; APB wait: load this RC with matching wait_XX/wave.fsdb.
+viewPort 0 25 1278 1212 260 100
+openDirFile -d / "" "wave.fsdb"
+signalSpacing 5
+zoom 0.000000 1800000.000000
+cursor 0.000000
+marker 0.000000
+top 0
+markerPos 0
+COMPLEX_EVENT_BEGIN
+COMPLEX_EVENT_END
+curSTATUS ByChange
+
+addGroup "CPU / MEM stall"
+activeDirFile "" "wave.fsdb"
+addSignal -h 25 /tb_apb_wait_uvm/clk
+addSignal -h 25 /tb_apb_wait_uvm/rst_n
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/instr_addr[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/instr[31:0]
+addSignal -h 25 -UNSIGNED -BIN /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_CONTROL_UNIT/c_state[2:0]
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_RV32I_CPU/pc_en
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_RV32I_CPU/rf_we
+addSignal -h 25 /tb_apb_wait_uvm/dut/wreq
+addSignal -h 25 /tb_apb_wait_uvm/dut/rreq
+addSignal -h 25 /tb_apb_wait_uvm/dut/READY
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/rdata[31:0]
+addGroup "Requester / APB"
+addSignal -h 25 -UNSIGNED -BIN /tb_apb_wait_uvm/dut/U_APB_REQ/c_state[1:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/PADDR[31:0]
+addSignal -h 25 -UNSIGNED -BIN /tb_apb_wait_uvm/dut/PSELx[5:0]
+addSignal -h 25 /tb_apb_wait_uvm/dut/PENABLE
+addSignal -h 25 /tb_apb_wait_uvm/dut/PWRITE
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/PWDATA[31:0]
+addSignal -h 25 -UNSIGNED -BIN /tb_apb_wait_uvm/dut/PREADY[5:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/PRDATA0[31:0]
+addSignal -h 25 -UNSIGNED -BIN /tb_apb_wait_uvm/dut/itype[2:0]
+addGroup "Simulation-only delay / Original RAM"
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/wait_cycles
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/remaining
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/ram_enable
+addSignal -h 25 /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/U_ORIGINAL_RAM/PREADY
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/U_ORIGINAL_RAM/data_ram[4][7:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/U_ORIGINAL_RAM/data_ram[5][7:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/U_ORIGINAL_RAM/data_ram[6][7:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_APB_DATA_MEM/U_ORIGINAL_RAM/data_ram[7][7:0]
+addGroup "Load result registers"
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[10][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[11][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[12][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[13][31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/dut/U_RV32I_CPU/U_RV32I_DATAPATH/U_REG_FILE/register_file[14][31:0]
+addGroup "UVM monitoring / checking"
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/trace_id
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/trace_wait_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/mon_in_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/scb_rx_in_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/mon_out_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/scb_rx_out_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/cov_sample_count
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/scb_check_count
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/obs_if/trace_expected[31:0]
+addSignal -h 25 -UNSIGNED -HEX /tb_apb_wait_uvm/obs_if/trace_actual[31:0]
+addSignal -h 25 /tb_apb_wait_uvm/obs_if/trace_pass
