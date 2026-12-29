@@ -196,7 +196,7 @@ Vivado 2020.2의 Basys-3 대상 `rv32i_top` post-route report (고정 Bubble Sor
 
 ## 팀 최종 RTL 및 STA 개선 결과 (별도 버전)
 
-팀원 타이밍 최적화의 최종 결과는 [cpu_version/README.md](../../cpu_version/README.md) 및 [팀 최종 PPT 47~54쪽, 부록 86~92쪽](../../최종발표/5조_RV32I_APB_1229.pptx)에 기록되어 있습니다. 아래는 팀원 별도 개선 분기의 Vivado 100 MHz post-implementation 결과이며, 위 검증용 CPU의 WNS 0.000 ns와 동일한 실험이 아닙니다.
+팀원 타이밍 최적화의 최종 결과는 [cpu_version/README.md](../../cpu_version/README.md) 및 [팀 최종 PPT 47–54쪽, 부록 86–92쪽](../../최종발표/5조_RV32I_APB_1229.pptx)에 기록되어 있습니다. 아래는 팀원 별도 개선 분기의 Vivado 100 MHz post-implementation 결과이며, 위 검증용 CPU의 WNS 0.000 ns와 동일한 실험이 아닙니다.
 
 | 항목 | v1 | v2 | v3 |
 |---|---:|---:|---:|
@@ -223,11 +223,11 @@ v2는 IR 배치, Requester 요청 신호 FF 출력을 포함한 구조 변경 �
 
 | 슬라이드 | 내용 |
 |---|---|
-| 3~6 | 전체 시스템, Single/Multi-Cycle, CPU/Requester FSM, ISA 유형별 실행 Cycle |
-| 8~15 | 검증 대상, APB Read/Write Timing, 기준·Case 선정, C + UVM, LB 코드/파형 |
-| 16~21 | Main 통계, Wait 32건, Reset 4건, Bubble Sort, 검증용 CPU STA |
-| 47~55, 86~92 | 팀원 v1~v3 타이밍·면적 개선 (별도 검증 범위) |
-| 93~110 | 본인 부록 E: 실제 추가 파형, Machine Code, BUBBLE_SUMMARY, VCS/UVM 로그, Coverage witness 및 검증 범위 |
+| 3–6 | 전체 시스템, Single/Multi-Cycle, CPU/Requester FSM, ISA 유형별 실행 Cycle |
+| 8–15 | 검증 대상, APB Read/Write Timing, 기준·Case 선정, C + UVM, LB 코드/파형 |
+| 16–21 | Main 통계, Wait 32건, Reset 4건, Bubble Sort, 검증용 CPU STA |
+| 47–55, 86–92 | 팀원 v1~v3 타이밍·면적 개선 (별도 검증 범위) |
+| 93–110 | 본인 부록 E: 실제 추가 파형, Machine Code, BUBBLE_SUMMARY, VCS/UVM 로그, Coverage witness 및 검증 범위 |
 
 본편 5개와 부록 11개로 실제 원본 Waveform 총 16개를 배치했습니다(Reset overview/확대 포함). 전체 원본 실행 로그, FSDB 파일 및 전체 실행 스크립트는 별도 보존하며 이 공개 폴더의 소스만으로 완전한 검증을 바로 재실행할 수 있는 것은 아닙니다. 대표 파형과 판정 근거는 최종 보고서 및 발표자료에서 확인할 수 있습니다.
 
