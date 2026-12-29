@@ -106,7 +106,9 @@ q_alu_control <= alu_control;
 
 ### 1-6. v3 확인: 경로에서 decode 제거
 
-가장 느린 경로가 `q_imm`에서 출발하고 decode 구간이 사라졌습니다. ALU 입력이 준비되는 시간은 3.015 ns에서 1.697 ns로 43.7 % 줄었습니다. 남은 병목은 ALU 연산 자체이며, 더 줄이려면 ALU 결과에 FF를 추가해야 해서 cycle 수가 늘어납니다.
+가장 느린 경로가 `q_imm`에서 출발하고 decode 구간이 사라졌습니다. ALU 입력이 준비되는 시간은 3.015 ns에서 1.697 ns로 43.7 % 줄었습니다. 남은 병목은 ALU 입력 MUX에서 ALU 연산으로 이어지는 구간입니다.
+
+더 줄인다면 ALU 입력 MUX를 DECODE로 옮기고 선택한 값을 FF에 저장하는 방법이 있습니다. cycle 수를 늘리지 않고 EXECUTE 경로에서 MUX 구간을 뺄 수 있습니다. 목표인 100 MHz를 이미 만족하므로 적용하지 않았고, 효과도 합성으로 확인하지 않았습니다.
 
 ![v3 critical path 회로도](images/timing/v3_path_schematic.png)
 
