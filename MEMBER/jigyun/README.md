@@ -177,8 +177,6 @@ Vivado 2020.2의 Basys-3 대상 `rv32i_top` post-route report (고정 Bubble Sor
 
 | 자료 | 상태 |
 |---|---|
-| [`01_RTL_Final_2026-12-26.zip`](01_RTL_Final_2026-12-26.zip) | 최종 검증용 RTL 및 ROM 확보 |
-| [`02_Verification_C_UVM_Final_2026-12-26.zip`](02_Verification_C_UVM_Final_2026-12-26.zip) | C / SV 검증 소스 및 Bubble Sort 자료 확보 |
 | [`03_Final_Verification_Report_2026-12-26.pdf`](03_Final_Verification_Report_2026-12-26.pdf) | 최종 검증 결과 보고서 작성 완료 |
 | [`RV32I_MultiCycle_APB_Block_Diagram_Rev2.drawio`](RV32I_MultiCycle_APB_Block_Diagram_Rev2.drawio) | 전체 / CPU / Requester / RAM 및 상세 도면 7개 작성, 배선 수정 |
 | Verdi 대표 Waveform | 15종 캡처 완료 (Reset 확대 포함 16장) |

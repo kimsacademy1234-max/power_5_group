@@ -280,5 +280,4 @@ RAM 주소는 같은 클럭에 `PREADY`로 응답합니다.
 
 ## 발표 자료
 
-- 타이밍·면적 개선: [`Troubleshooting_Timing_Area_v9.pptx`](ppt/Troubleshooting_Timing_Area_v9.pptx)
 - FND 화면 미출력: [`Troubleshooting_FND_O1_ROM.pptx`](ppt/Troubleshooting_FND_O1_ROM.pptx)
