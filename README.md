@@ -44,6 +44,15 @@ https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 | 0:33 | 시계를 표시하면서 1초마다 PC로 시각 전송 |
 | 0:44 | 시계 화면에서 받은 문자를 RX FIFO에 보관했다가 표시 |
 
+### UART
+
+| PC 터미널 화면 | 보드 + PC 터미널 |
+|:---:|:---:|
+| [![PC 터미널에서 보낸 문자가 수신 창에 그대로 돌아오는 영상](docs/demo/uart_terminal.gif)](MEMBER/eunrang/시연영상/comportmaster만.mp4) | [![Basys-3 보드와 PC 터미널을 함께 촬영한 UART 송수신 영상](docs/demo/uart_board.gif)](MEMBER/eunrang/시연영상/보드%2Bcomportmaster.mp4) |
+| `a` `A` `z` `Z` `123456789` `!` `@` 전송, 같은 문자 수신 | Basys-3 보드에서 같은 시험 수행 (9600 baud) |
+
+이미지를 누르면 원본 영상으로 이동
+
 ---
 
 ## 1. 프로젝트 목표
