@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="v2.wdb" id="1">
+         <top_modules>
+            <top_module name="rv32i_pkg" />
+            <top_module name="tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="175000000fs"></ZoomStartTime>
+      <ZoomEndTime time="345000001fs"></ZoomEndTime>
+      <Cursor1Time time="260000000fs"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="150"></NameColumnWidth>
+      <ValueColumnWidth column_width="90"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="9" />
+   <wvobject fp_name="/tb/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+      <obj_property name="label">clk</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/U_RV32I_CPU/U_CONTROL/c_cycle" type="array">
+      <obj_property name="ElementShortName">c_cycle</obj_property>
+      <obj_property name="ObjectShortName">c_cycle</obj_property>
+      <obj_property name="label">state</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#FFFF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/U_RV32I_CPU/ir_en" type="logic">
+      <obj_property name="ElementShortName">ir_en</obj_property>
+      <obj_property name="ObjectShortName">ir_en</obj_property>
+      <obj_property name="label">ir_en</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#00FF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/U_RV32I_CPU/pc_en" type="logic">
+      <obj_property name="ElementShortName">pc_en</obj_property>
+      <obj_property name="ObjectShortName">pc_en</obj_property>
+      <obj_property name="label">pc_en</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#00FF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/PSELx" type="array">
+      <obj_property name="ElementShortName">PSELx</obj_property>
+      <obj_property name="ObjectShortName">PSELx</obj_property>
+      <obj_property name="label">PSELx</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#FFA500</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/PENABLE" type="logic">
+      <obj_property name="ElementShortName">PENABLE</obj_property>
+      <obj_property name="ObjectShortName">PENABLE</obj_property>
+      <obj_property name="label">PENABLE</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#00FF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/cpu_ready" type="logic">
+      <obj_property name="ElementShortName">cpu_ready</obj_property>
+      <obj_property name="ObjectShortName">cpu_ready</obj_property>
+      <obj_property name="label">PREADY</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="CustomSignalColor">#00FF00</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/pc" type="array">
+      <obj_property name="ElementShortName">pc</obj_property>
+      <obj_property name="ObjectShortName">pc</obj_property>
+      <obj_property name="label">PC</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="CustomSignalColor">#FFA500</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb/dut/U_RV32I_CPU/q_instr" type="array">
+      <obj_property name="ElementShortName">q_instr</obj_property>
+      <obj_property name="ObjectShortName">q_instr</obj_property>
+      <obj_property name="label">IR</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+      <obj_property name="CellHeight">26</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+      <obj_property name="CustomSignalColor">#00FFFF</obj_property>
+      <obj_property name="UseCustomSignalColor">true</obj_property>
+   </wvobject>
+</wave_config>
