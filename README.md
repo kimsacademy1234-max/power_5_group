@@ -1,142 +1,333 @@
-# RV32I + APB 프로젝트
+# RV32I Multi-Cycle CPU 기반 APB SoC
 
-RV32I CPU에 RAM, GPIO, UART, FND를 APB 버스로 연결한 시스템을 설계하고, C Code를 실행해 시뮬레이션과 FPGA 보드에서 검증하는 팀 프로젝트입니다. CPU는 교수님이 제공한 RTL을 기준으로 통합합니다.
+RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코드로 구동하는 SoC 설계 및 검증 프로젝트
 
-## 시스템 구조
+https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 
-```mermaid
-flowchart LR
-    subgraph TOP["RV32I_TOP"]
-        direction LR
-        IMEM["Instruction Memory"] --> CPU["RV32I_CPU"]
-        CPU <-->|"요청 / 응답"| REQ["APB_REQUESTER"]
-        REQ <-->|APB| RAM["Slave 0: RAM"]
-        REQ <-->|APB| GPO["Slave 1: GPO"]
-        REQ <-->|APB| GPI["Slave 2: GPI"]
-        REQ <-->|APB| GPIO["Slave 3: GPIO"]
-        REQ <-->|APB| FND["Slave 4: FND"]
-        REQ <-->|APB| UART["Slave 5: UART"]
-    end
-    GPO --> LED["LED"]
-    SW["Switch"] --> GPI
-    FND --> SEG["FND 표시"]
-    UART <--> PC["PC 터미널"]
-```
+| ISA 검증 (검증용 RTL) | WNS (v1 → v3) | 최대 주파수 (v1 → v3) | LUT (v1 → v3) |
+|:---:|:---:|:---:|:---:|
+| 8,840 / 8,840 PASS | −1.171 → **+1.023 ns** | 89.5 → **111.4 MHz** | 12,128 → **1,976** |
 
-CPU가 메모리 접근을 요청하면 APB Requester가 주소를 해석해 Slave 하나를 선택하고, 읽은 데이터와 완료 신호를 CPU에 돌려줍니다.
+최종 RTL: [`cpu_version/v3/rtl`](cpu_version/v3/rtl) · 발표 자료: [`5조_RV32I_APB_1229.pptx`](최종발표/5조_RV32I_APB_1229.pptx)
 
-- **요청 신호:** `addr`, `wdata`, `wreq`, `rreq` (`itype`은 RAM에 직접 연결)
-- **응답 신호:** `rdata`, `READY`
+## 목차
 
-### 전체 블록 다이어그램
+1. [프로젝트 목표](#1-프로젝트-목표)
+2. [RV32I_TOP 구성](#2-rv32i_top-구성)
+3. [검증 기준과 결과](#3-검증-기준과-결과)
+4. [트러블 슈팅](#4-트러블-슈팅)
+5. [결론 및 고찰](#5-결론-및-고찰)
+6. [폴더 구조와 상세 문서](#6-폴더-구조와-상세-문서)
 
-현재 `rtl/` 코드를 기준으로 그린 구조입니다. 이미지를 누르면 크게 볼 수 있습니다. 회색 점선으로 표시한 Slave 3~5는 주소만 배정되어 있고 아직 연결되지 않았습니다.
+---
 
-[![전체 블록 다이어그램](docs/block_diagram.svg)](docs/block_diagram.svg)
+## 1. 프로젝트 목표
 
-### 상세 블록 다이어그램
+RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 
-#### CPU
-
-Control Unit의 FSM이 실행 단계를 진행하고, Datapath가 레지스터 읽기, 연산, PC 갱신, Write-back을 처리합니다.
-
-[![CPU 내부 구조](docs/block/cpu.svg)](docs/block/cpu.svg)
-
-#### APB Requester
-
-CPU 요청을 저장해 `IDLE → SETUP → ACCESS` 순서로 전송하고, 선택된 Slave의 `PRDATA`와 `PREADY`를 CPU로 돌려줍니다.
-
-[![APB Requester 내부 구조](docs/block/apb_requester.svg)](docs/block/apb_requester.svg)
-
-#### APB Completer
-
-세 장치 모두 `PSEL & PENABLE`이면 바로 `PREADY`로 응답하고, 여기에 `PWRITE`까지 1이면 값을 씁니다.
-
-[![APB Completer 내부 구조](docs/block/apb_completer.svg)](docs/block/apb_completer.svg)
-
-### APB Requester 구성
-
-| 블록 | 역할 |
-|---|---|
-| APB Controller | `IDLE → SETUP → ACCESS` FSM, 요청 신호 래치 |
-| Address Decoder | 주소로 `PSELx`와 `mux_sel` 생성 |
-| Read Data MUX | 선택된 Slave의 `PRDATA` 전달 |
-| PREADY 조합 로직 | 각 Slave의 `PREADY`를 하나로 합침 |
-
-## RTL 폴더 구조
-
-```text
-rtl/
-├── rv32i.sv                 # 최상위(rv32i_top): CPU, ROM, APB 장치 연결
-├── rv32i_cpu.sv             # CPU: Control Unit과 Datapath 연결
-├── rv32i_control_unit.sv    # 멀티사이클 FSM, 명령어별 제어 신호와 APB 요청 생성
-├── rv32i_datapath.sv        # Register File, ALU, 즉치 확장, PC, Write-back MUX
-├── instruction_mem.sv       # 명령어 ROM (32bit × 128)
-├── rv32i_instr.rom          # ROM에 올릴 기계어 (GPO 출력 테스트)
-├── apb_requester_prof.sv    # APB FSM, 주소 디코더, 읽기 데이터·READY MUX
-├── apb_data_mem.sv          # Slave 0: 데이터 RAM (256 byte)
-├── apb_gpo.sv               # Slave 1: 8bit 출력 포트 (DDR, ODR)
-├── apb_gpi.sv               # Slave 2: 8bit 입력 포트, 2단 동기화 (DDR, IDR)
-└── pkg/
-    └── rv32i_pkg.sv         # opcode, funct, FSM 상태 등 공통 정의
-```
-
-## 주소 맵
-
-| Slave | 장치 | 주소 범위 |
-|:---:|---|---|
-| 0 | RAM | `0x1000_0xxx` |
-| 1 | GPO | `0x2000_0xxx` |
-| 2 | GPI | `0x2000_1xxx` |
-| 3 | GPIO | `0x2000_2xxx` |
-| 4 | FND | `0x2000_3xxx` |
-| 5 | UART | `0x2000_4xxx` |
-
-## 주변장치
-
-모든 주변장치는 APB Completer가 버스 신호를 받아 내부 레지스터나 메모리에 접근하는 구조입니다.
-
-| 장치 | 내부 구성 | 레지스터 | C 드라이버 |
-|---|---|---|---|
-| RAM | Data RAM (byte / halfword / word 접근) | 없음 | 없음 |
-| GPO | Tri-State 출력 버퍼 | DDR, ODR | `gpo_init`, `gpo_write`, `gpo_read` |
-| GPI | 2-FF Synchronizer, DDR 마스킹 | DDR, IDR | `gpi_init`, `gpi_read` |
-| UART | Baudrate Generator, TX / RX, FIFO | TX Data, RX Data, Status, Control·Baudrate | 초기화, 송신, 수신, 상태 폴링 |
-| FND | Counter / Timer, FND 디코더, 자리수 스캔 | 출력 데이터, Counter / Timer 제어·분주·카운트 | 설정, 시작, 정지, 숫자 출력 |
-
-<details>
-<summary>GPO / GPI 레지스터 상세</summary>
-
-| 장치 | Offset | 이름 | 접근 | 설명 |
-|---|:---:|---|:---:|---|
-| GPO | `0x0` | DDR | R/W | 출력 방향 |
-| GPO | `0x4` | ODR | R/W | 출력 데이터 |
-| GPI | `0x0` | DDR | R/W | 입력 마스크 |
-| GPI | `0x4` | IDR | RO | 동기화된 입력 데이터 |
-
-</details>
-
-## 검증
-
-```mermaid
-flowchart LR
-    C["C 소스"] --> ELF["RISC-V 컴파일 (.elf)"] --> ROM["Instruction ROM 로딩"]
-    ROM --> SIM["시뮬레이션"]
-    ROM --> FPGA["FPGA 보드"]
-```
-
-| 파트 | 시뮬레이션 확인 항목 | 보드 확인 항목 |
+| 목표 | 달성 기준 | 결과 |
 |---|---|---|
-| CPU · APB · RAM | 명령어 실행, APB Write / Read, RAM 저장·로드 | 추가 예정 |
-| GPIO | ODR 쓰기와 출력, 입력 동기화와 IDR 읽기 | LED 패턴, Switch 입력 |
-| UART | Baudrate 타이밍, TX / RX 프레임, FIFO 동작 | PC 터미널 송수신 |
-| FND | Counter / Timer 카운트, 세그먼트·자리 선택 | FND 숫자 표시 |
+| CPU 명령어 검증 | RV32I 37종 + NOP 전체 PASS | 달성 (검증용 RTL 기준) |
+| APB 통합 | RAM과 주변장치 5종 연결, C 코드로 제어 | 달성 |
+| 100 MHz 동작 | Setup WNS 0 ns 이상 | 달성 (v3, +1.023 ns) |
 
-## 팀 구성
+### 개발 환경
+
+| 구분 | 내용 |
+|---|---|
+| RTL 설계 | SystemVerilog |
+| 기능 검증 | VCS / Verdi (UVM 1.2), Vivado 2020.2 |
+| 합성 · STA | Vivado 2020.2 |
+| 검증 코드 · 펌웨어 | C, Python |
+| FPGA 보드 | Basys-3 (Artix-7), 100 MHz |
+
+### 팀 구성
 
 | 이름 | 담당 |
 |---|---|
-| 곽지균 | CPU · APB · RAM · Requester 통합, C Code 검증 |
-| 신동호 | GPIO (GPO / GPI) |
-| 서은랑 | UART |
-| 정안성 | FND (Counter / Timer) |
+| 곽지균 | CPU · APB Requester · RAM 통합 및 검증 |
+| 신동호 | GPO · GPI · GPIO |
+| 서은랑 | UART TX / RX · FIFO |
+| 정안성 | FND, 타이밍 · 면적 개선 |
+
+---
+
+## 2. RV32I_TOP 구성
+
+최종 버전 v3 기준. 이미지를 누르면 원본 크기로 확인 가능
+
+### 2-1. TOP 전체
+
+[![RV32I_TOP 전체 블록도](block_diagram_img/RV32I_SOC_Block_Diagram.png)](block_diagram_img/RV32I_SOC_Block_Diagram.png)
+
+- CPU의 load / store 요청을 APB Requester가 APB 전송으로 변환
+- 주소에 따라 `PSELx[5:0]` 중 하나를 선택하고, 해당 장치의 `PRDATA`와 `PREADY`를 CPU로 전달
+- 명령어는 APB를 거치지 않고 전용 ROM(1024 × 32 bit)에서 직접 읽기
+
+| Slave | 장치 | 주소 범위 | 기능 |
+|:---:|---|---|---|
+| 0 | RAM | `0x1000_0xxx` | 256 byte, byte / halfword / word 접근 |
+| 1 | GPO | `0x2000_0xxx` | 8 bit 출력 (LED) |
+| 2 | GPI | `0x2000_1xxx` | 8 bit 입력 (스위치) |
+| 3 | GPIO | `0x2000_2xxx` | 입력 4 bit + 출력 4 bit |
+| 4 | FND | `0x2000_3xxx` | 시계, UART 문자, 소프트웨어 폰트 표시 |
+| 5 | UART | `0x2000_4xxx` | 송수신, FIFO, baud rate 설정 |
+
+### 2-2. CPU
+
+[![RV32I_CPU 상세 블록도](block_diagram_img/RV32I_CPU_Block_Diagram_Detail.png)](block_diagram_img/RV32I_CPU_Block_Diagram_Detail.png)
+
+- FETCH → DECODE → EXECUTE → MEM → WB의 5단계 FSM
+- 명령어당 cycle: 연산 · 분기 · 점프 3, store 6, load 7 (추가 대기 0 기준)
+- `PREADY`가 0이면 MEM 상태 유지
+
+### 2-3. APB Requester
+
+[![APB_REQUESTER 상세 블록도](block_diagram_img/APB_REQUESTER_Block_Diagram_Detail.png)](block_diagram_img/APB_REQUESTER_Block_Diagram_Detail.png)
+
+- IDLE → SETUP → ACCESS FSM으로 전송 제어
+- 요청 시점의 주소와 데이터를 FF에 저장해 전송이 끝날 때까지 유지
+
+### 2-4. 페리페럴
+
+<details>
+<summary><b>RAM</b>: 256 byte, byte 단위 4 bank</summary>
+
+[![APB_RAM 상세 블록도](block_diagram_img/APB_RAM_Block_Diagram_Detail.png)](block_diagram_img/APB_RAM_Block_Diagram_Detail.png)
+
+</details>
+
+<details>
+<summary><b>GPO</b>: 8 bit 출력, 비트별 출력 / High-Z 선택</summary>
+
+[![GPO 상세 블록도](block_diagram_img/APB_GPO_Block_Diagram_Detail.png)](block_diagram_img/APB_GPO_Block_Diagram_Detail.png)
+
+| Offset | 이름 | 접근 | 설명 |
+|:---:|---|:---:|---|
+| `0x00` | DDR | R/W | 1: 출력, 0: High-Z |
+| `0x04` | ODR | R/W | 출력 데이터 |
+
+</details>
+
+<details>
+<summary><b>GPI</b>: 8 bit 입력, 2-FF 동기화</summary>
+
+[![GPI 상세 블록도](block_diagram_img/APB_GPI_Block_Diagram_Detail.png)](block_diagram_img/APB_GPI_Block_Diagram_Detail.png)
+
+| Offset | 이름 | 접근 | 설명 |
+|:---:|---|:---:|---|
+| `0x00` | DDR | R/W | 1: 입력 사용, 0: 0으로 읽힘 |
+| `0x04` | IDR | R | 동기화된 입력 데이터 |
+
+</details>
+
+<details>
+<summary><b>GPIO</b>: [7:4] 입력, [3:0] 출력</summary>
+
+[![GPIO 상세 블록도](block_diagram_img/APB_GPIO_Block_Diagram_Detail.png)](block_diagram_img/APB_GPIO_Block_Diagram_Detail.png)
+
+| Offset | 이름 | 접근 | 설명 |
+|:---:|---|:---:|---|
+| `0x00` | DDR | R/W | 1: 출력, 0: 입력 |
+| `0x04` | ODR | R/W | 출력 데이터 |
+| `0x08` | IDR | R | 동기화된 입력 데이터 |
+
+</details>
+
+<details>
+<summary><b>FND</b>: 4자리 7-segment, 시계 / UART 문자 / 소프트웨어 폰트 선택</summary>
+
+[![APB_FND 상세 블록도](block_diagram_img/APB_FND_Block_Diagram_Detail_v2.png)](block_diagram_img/APB_FND_Block_Diagram_Detail_v2.png)
+
+| Offset | 이름 | 접근 | 설명 |
+|:---:|---|:---:|---|
+| `0x00` | DDR_UART | W | 표시할 문자, 쓸 때마다 1글자 추가 |
+| `0x04` | DDR_UART_STATUS | W | UART FIFO 상태 (`[2]` EMPTY) |
+| `0x08` | CTR | W | 화면 선택, 자리별 점등, 전체 ON / OFF |
+| `0x0C` | IDR | R | 현재 시각 또는 최근 문자 4개 |
+| `0x10` | DDR_SW | W | 소프트웨어 폰트 4자리 |
+
+레지스터 상세: [`MEMBER/anseong/README.md`](MEMBER/anseong/README.md)
+
+</details>
+
+<details>
+<summary><b>UART</b>: TX / RX FIFO 각 32 byte, 기본 9600 baud</summary>
+
+[![APB_UART 상세 블록도](block_diagram_img/APB_UART_Block_Diagram_Detail.png)](block_diagram_img/APB_UART_Block_Diagram_Detail.png)
+
+| Offset | 이름 | 접근 | 설명 |
+|:---:|---|:---:|---|
+| `0x00` | STS | R | `{rx_full, rx_empty, tx_full, tx_empty}` |
+| `0x04` | TXD | W | 송신 데이터, 쓰면 TX FIFO에 저장 |
+| `0x08` | RXD | R | 수신 데이터, 읽으면 RX FIFO에서 꺼냄 |
+| `0x0C` | BRD | R/W | 100 MHz ÷ (baud × 16), 9600 baud는 651 |
+
+</details>
+
+---
+
+## 3. 검증 기준과 결과
+
+| 구분 | 검증 대상 | 방법 |
+|---|---|---|
+| 3-2. CPU · APB · RAM | [`MEMBER/jigyun/rtl`](MEMBER/jigyun/rtl) (검증용 RTL) | C + UVM (VCS) |
+| 3-3. 페리페럴 | 장치별 RTL, SoC 통합 RTL | 시뮬레이션, 보드 |
+
+> 3-2는 검증용 RTL의 결과이며 최종본 v3의 결과가 아님. v3는 CPU와 RAM 구조가 달라 같은 항목의 재검증 필요
+
+### 3-1. 기준과 근거
+
+| 참조 자료 | 적용 내용 |
+|---|---|
+| RISC-V ISA Manual (RV32I v2.1) | 명령어 인코딩, 기대 동작 (Reference Model) |
+| Certification Test Plan (CTP) | 경계값과 입력 조합 선정 |
+| riscv-arch-test (ACT4) | 명령어별 coverage bin 매핑 |
+| AMBA 3 APB 규격 | SETUP / ACCESS 절차, wait state 동작 |
+
+**테스트 수 산출 예: ADD 304건**
+
+- 피연산자 경계값 12종 × 12종 = 144건
+- 레지스터 배치 5종 × 레지스터 32개 = 160건
+
+**검증 흐름**
+
+```mermaid
+flowchart LR
+    C["C Test Generator<br/>경계값 · 기계어 생성"] -->|ROM| DUT["DUT<br/>CPU + APB + RAM"]
+    C -->|입력 조건| SCB["Scoreboard<br/>독립 기대값 계산 · 비교"]
+    DUT --> MON["Monitor"]
+    MON --> SCB
+    MON --> COV["Coverage"]
+```
+
+### 3-2. CPU · APB · RAM 결과
+
+| 유형 | 명령어 수 | 테스트 PASS | Coverage bin |
+|---|---:|---:|---:|
+| R-type | 10 | 3,040 / 3,040 | 3,922 / 3,922 |
+| I-type 연산 | 9 | 2,292 / 2,292 | 2,822 / 2,822 |
+| I-type Load | 5 | 555 / 555 | 626 / 626 |
+| S-type | 3 | 423 / 423 | 302 / 302 |
+| B-type | 6 | 2,208 / 2,208 | 2,514 / 2,514 |
+| U-type | 2 | 122 / 122 | 120 / 120 |
+| J-type | 2 | 199 / 199 | 180 / 180 |
+| NOP | - | 1 / 1 | 1 / 1 |
+| **합계** | **37 + NOP** | **8,840 / 8,840** | **10,487 / 10,487** |
+
+| 추가 검증 | 조건 | 결과 |
+|---|---|---:|
+| APB 프로토콜 | SETUP / ACCESS 각 1,956건 | 오류 0건 |
+| 응답 지연 | load / store 8종 × 대기 0 · 1 · 3 · 8 cycle | 32 / 32 PASS |
+| 전송 중 Reset | SW / LW × SETUP / ACCESS 대기 | 4 / 4 PASS |
+| Bubble Sort | 비정렬, 역순, 중복, 부호 혼합 등 7종 | 7 / 7 PASS |
+
+- Coverage: ACT4 조건을 참조한 자체 functional coverage. 공식 ACT4 인증이나 RTL code coverage와 다름
+- Bubble Sort: C 코드를 바탕으로 직접 작성한 assembly로 실행. 컴파일러 출력이 아님
+- 상세 결과: [`MEMBER/jigyun/README.md`](MEMBER/jigyun/README.md)
+
+### 3-3. 페리페럴 결과
+
+| 장치 | 시뮬레이션 | 보드 |
+|---|---|---|
+| GPO · GPI · GPIO | GPO, GPI 각 256 / 256 PASS, GPIO 입출력 동시 동작 확인 | LED 순차 점등과 토글 |
+| UART | `7`, `A`, `a`, `!` 송수신 값 일치 | PC 터미널 송수신 문자 일치 (9600 baud) |
+| FND + SoC 통합 | 12 / 12 PASS (v2, v3), APB 규칙 위반 0건 | 화면 전환, 문자 표시, 시각 전송, FIFO 보관 |
+
+- FND 통합 시험은 `RV32I_TOP` 전체를 실행해 GPI → UART → FND 전송 7회를 자동 판정. v3는 선언 type 1줄을 수정해 실행
+- 의도적 오류 4종을 주입한 RTL은 모두 FAIL로 검출해 testbench의 판정 능력 확인
+- UART 결과는 FND 통합 전 단독 시험 기준
+
+### 3-4. 검증 범위 밖
+
+- v3 기준 ISA 전체 회귀 검증
+- 범위 밖 주소 접근, 미정렬 접근, 예외, CSR
+- UART frame 오류, RX FIFO 32 byte 초과 수신
+- 외부 I/O 타이밍
+
+---
+
+## 4. 트러블 슈팅
+
+| # | 문제 | 원인 | 해결 | 결과 |
+|:---:|---|---|---|---|
+| 1 | 100 MHz 타이밍 위반 | ROM read부터 write-back까지 한 cycle에 연결 | IR 추가, ALU 제어 신호 FF 저장 | WNS −1.171 → +1.023 ns |
+| 2 | LUT 58.3 % 사용 | 256 byte RAM이 FF 2,048개로 합성 | byte 단위 4 bank로 분할 | LUT 12,128 → 1,964 (v2) |
+| 3 | FND 전체 소등, CPU 정지 | `-O1`이 만든 점프 표를 ROM에서 `lw`로 읽기 시도 | `-O0`으로 ROM 재생성 | 보드 정상 표시 |
+| 4 | Load의 이른 레지스터 기록 | WB 이전 단계에서도 `rf_we = 1` | WB에서만 `rf_we` 활성화 | 10 / 10 PASS, 이른 기록 0건 |
+
+### 4-1. 타이밍 · 면적 개선 (v1 → v3)
+
+![v1, v2, v3 결과 비교](cpu_version/images/timing/result_chart.png)
+
+| 항목 | v1 | v2 | v3 | v1 → v3 |
+|---|---:|---:|---:|---:|
+| WNS | −1.171 ns | +0.227 ns | **+1.023 ns** | +2.194 ns |
+| Critical path | 10.697 ns | 9.736 ns | **8.752 ns** | −18.2 % |
+| 최대 주파수 | 89.5 MHz | 102.3 MHz | **111.4 MHz** | +24.4 % |
+| LUT | 12,128 | 1,964 | **1,976** | −83.7 % |
+| FF | 2,867 | 646 | **651** | −77.3 % |
+
+- **v2:** ROM 출력에 IR을 추가해 긴 조합 경로 분할, RAM을 4 bank LUTRAM으로 변경
+- **v3:** `alu_src`, `alu_control`을 DECODE에서 미리 계산해 FF에 저장
+- **원인 분리 실험:** v1에서 RAM만 교체하면 LUT는 1,993개로 감소하지만 WNS는 −1.287 ns로 여전히 위반. 타이밍과 면적의 원인이 서로 다름을 확인
+- 명령어당 cycle 수는 세 버전 모두 동일
+- 측정 조건: Vivado 2020.2, post-implementation, clock 주기 10 ns
+
+### 4-2. FND 화면 미출력
+
+![ROM 주소로 나간 lw에 응답할 slave가 없는 버스 구조](cpu_version/images/fnd/bus_structure.png)
+
+- ROM은 명령어 전용이라 `lw`로 읽을 경로가 없음
+- ROM 주소를 담당하는 slave가 없어 `PREADY`가 오지 않고 CPU가 무한 대기
+- 재발 방지: 컴파일 후 `size -A`로 `.rodata` 유무 확인
+
+구간별 지연, 회로도, 파형: [`cpu_version/README.md`](cpu_version/README.md)
+
+---
+
+## 5. 결론 및 고찰
+
+### 5-1. 결론
+
+| 항목 | 결과 |
+|---|---|
+| SoC 통합 | RV32I CPU에 GPIO · UART · FND를 APB로 연결, 스위치 화면 제어와 PC 통신 동작 확인 |
+| C 코드 | HAL과 Application 계층 분리, 레지스터 구조체화로 재사용성 확보 |
+| 타이밍 | WNS −1.171 → +1.023 ns, 최대 주파수 24.4 % 향상 (v3 Vivado 분석 기준) |
+| 면적 | LUT 83.7 %, FF 77.3 % 절감 |
+
+### 5-2. 고찰 및 향후 개선 방향
+
+| 항목 | 현재 한계 | 개선 방향 |
+|---|---|---|
+| Opcode 오류 | 정의되지 않은 opcode 미검출, 다음 명령어로 진행하거나 MEM에서 정지 | Control Unit에 illegal opcode 검출 추가, APB 요청 차단 |
+| 주소 오류 | 할당되지 않은 주소 접근 시 `PREADY` 무한 대기 | `PSLVERR` 응답 또는 timeout 추가 |
+| RAM 접근 | RAM이 APB에 연결되어 load 7 cycle, store 6 cycle 소요 | RAM을 CPU에 직접 연결, APB는 주변장치 전용으로 사용 |
+| UART 수신 | 시계 화면에서 수신 문자를 읽지 않아 FIFO 32 byte 초과분 유실 | 수신 interrupt와 overrun flag 추가 |
+| 검증 범위 | ISA 전체 검증이 검증용 RTL에 한정 | v3 대상 회귀 검증 수행 |
+
+---
+
+## 6. 폴더 구조와 상세 문서
+
+```text
+power_5_group/
+├── cpu_version/          # 버전별 RTL과 개선 기록
+│   ├── v1/ v2/           # 개선 전, 중간 버전
+│   ├── v3/rtl/           # 최종 RTL
+│   └── v_exp/            # 검증용 RTL 기반 실험 버전
+├── MEMBER/               # 팀원별 작업 자료
+├── block_diagram_img/    # v3 블록도
+├── 최종발표/             # 발표 자료
+├── docs/                 # 초기 버전 블록도
+└── rtl/                  # 초기 공용 RTL (최종본 아님)
+```
+
+| 문서 | 내용 |
+|---|---|
+| [`cpu_version/README.md`](cpu_version/README.md) | 타이밍 · 면적 개선, FND 미출력 원인 분석 |
+| [`MEMBER/jigyun/README.md`](MEMBER/jigyun/README.md) | CPU · APB · RAM 검증 방법과 전체 결과 |
+| [`MEMBER/anseong/README.md`](MEMBER/anseong/README.md) | FND 레지스터, C 코드, 시연 |
+| [`MEMBER/dongho`](MEMBER/dongho) | GPO · GPI · GPIO RTL, testbench, C 코드 |
+| [`MEMBER/eunrang`](MEMBER/eunrang) | UART RTL, testbench, C 코드 |
