@@ -2,8 +2,6 @@
 
 RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코드로 구동하는 SoC 설계 및 검증 프로젝트
 
-https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
-
 | ISA 검증 (검증용 RTL) | WNS (v1 → v3) | 최대 주파수 (v1 → v3) | LUT (v1 → v3) |
 |:---:|:---:|:---:|:---:|
 | 8,840 / 8,840 PASS | −1.171 → **+1.023 ns** | 89.5 → **111.4 MHz** | 12,128 → **1,976** |
@@ -12,6 +10,8 @@ https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 
 ## 목차
 
+[시연 영상](#시연-영상)
+
 1. [프로젝트 목표](#1-프로젝트-목표)
 2. [RV32I_TOP 구성](#2-rv32i_top-구성)
    - [CPU](#2-2-cpu) · [APB Requester](#2-3-apb-requester) · [페리페럴](#2-4-페리페럴)
@@ -19,6 +19,30 @@ https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 4. [트러블 슈팅](#4-트러블-슈팅)
 5. [결론 및 고찰](#5-결론-및-고찰)
 6. [폴더 구조와 상세 문서](#6-폴더-구조와-상세-문서)
+
+---
+
+## 시연 영상
+
+### GPIO
+
+| LED 순차 점등 (SW11 ON) | LED 토글 (SW10 ON) |
+|:---:|:---:|
+| [![SW11을 켜면 LED11부터 LED0까지 차례로 켜지는 영상](docs/demo/gpio_led_shift.gif)](MEMBER/dongho/시연영상/GPIO_LED순차점등.mp4) | [![SW10을 켜면 LED11~6과 LED5~0이 번갈아 켜지는 영상](docs/demo/gpio_led_toggle.gif)](MEMBER/dongho/시연영상/GPIO_LED토글점등.mp4) |
+| LED11 → LED0 방향으로 한 칸씩 이동 | LED11~6과 LED5~0 교대 점등 |
+
+이미지를 누르면 원본 영상으로 이동
+
+### FND
+
+https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
+
+| 시간 | 내용 |
+|:---:|---|
+| 0:00 | 스위치로 자리별 · 전체 화면 ON / OFF, 표시 화면 전환 |
+| 0:17 | PC에서 보낸 문자를 UART로 받아 FND에 표시 |
+| 0:33 | 시계를 표시하면서 1초마다 PC로 시각 전송 |
+| 0:44 | 시계 화면에서 받은 문자를 RX FIFO에 보관했다가 표시 |
 
 ---
 
@@ -321,7 +345,7 @@ power_5_group/
 ├── MEMBER/               # 팀원별 작업 자료
 ├── block_diagram_img/    # v3 블록도
 ├── 최종발표/             # 발표 자료
-├── docs/                 # 초기 버전 블록도
+├── docs/                 # 시연 GIF, 초기 버전 블록도
 └── rtl/                  # 초기 공용 RTL (최종본 아님)
 ```
 
