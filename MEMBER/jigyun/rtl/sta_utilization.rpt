@@ -1,0 +1,49 @@
+Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2020.2 (win64) Build 3064766 Wed Nov 18 09:12:45 MST 2020
+| Date         : Sat Dec 26 17:19:19 2026
+| Host         : <LOCAL_HOST>
+| Command      : report_utilization -hierarchical -file <PROJECT_ROOT>/common_cpu_sta_report/utilization.rpt
+| Design       : rv32i_top
+| Device       : 7a35tcpg236-1
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+|         Instance         |       Module       | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+| rv32i_top                |              (top) |      11557 |      11509 |      48 |    0 | 2542 |      0 |      0 |          0 |
+|   (rv32i_top)            |              (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   U_APB_DATA_MEM         |       apb_data_mem |       2207 |       2207 |       0 |    0 | 2048 |      0 |      0 |          0 |
+|   U_APB_GPI              |            apb_gpi |          8 |          8 |       0 |    0 |   24 |      0 |      0 |          0 |
+|   U_APB_GPO              |            apb_gpo |          0 |          0 |       0 |    0 |   24 |      0 |      0 |          0 |
+|   U_APB_REQ              |      apb_requester |       8238 |       8238 |       0 |    0 |  203 |      0 |      0 |          0 |
+|   U_RV32I_CPU            |          rv32i_cpu |       1104 |       1056 |      48 |    0 |  243 |      0 |      0 |          0 |
+|     U_RV32I_CONTROL_UNIT | rv32i_control_unit |          6 |          6 |       0 |    0 |    3 |      0 |      0 |          0 |
+|     U_RV32I_DATAPATH     |     rv32i_datapath |       1098 |       1050 |      48 |    0 |  240 |      0 |      0 |          0 |
+|       U_ALU              |                alu |          1 |          1 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       U_DECIMM           |           register |         28 |         28 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       U_DECRD1           |         register_0 |        296 |        296 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       U_DECRD2           |         register_1 |        130 |        130 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       U_EXEALU           |         register_2 |          0 |          0 |       0 |    0 |   16 |      0 |      0 |          0 |
+|       U_EXEPC            |         register_3 |          0 |          0 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       U_MEMWB            |         register_4 |          1 |          1 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       U_PC               |    program_counter |        587 |        587 |       0 |    0 |   64 |      0 |      0 |          0 |
+|         U_EXEPC          |         register_5 |          1 |          1 |       0 |    0 |   32 |      0 |      0 |          0 |
+|         U_PC             |        register_pc |        567 |        567 |       0 |    0 |   32 |      0 |      0 |          0 |
+|         U_PC_ALU_4       |             pc_alu |         18 |         18 |       0 |    0 |    0 |      0 |      0 |          0 |
+|         U_PC_ALU_IMM     |           pc_alu_6 |          3 |          3 |       0 |    0 |    0 |      0 |      0 |          0 |
+|       U_REG_FILE         |      register_file |         64 |         16 |      48 |    0 |    0 |      0 |      0 |          0 |
++--------------------------+--------------------+------------+------------+---------+------+------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+
