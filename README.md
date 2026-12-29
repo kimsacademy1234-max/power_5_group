@@ -331,15 +331,27 @@ flowchart LR
 | 항목 | 결과 |
 |---|---|
 | SoC 통합 | RV32I CPU에 GPIO · UART · FND를 APB로 연결, 스위치 화면 제어와 PC 통신 동작 확인 |
+| 명령어 | RV32I 40종 중 37종 구현 (`FENCE` · `ECALL` · `EBREAK` 제외) |
 | C 코드 | HAL과 Application 계층 분리, 레지스터 구조체화로 재사용성 확보 |
 | 타이밍 | WNS −1.171 → +1.023 ns, 최대 주파수 24.4 % 향상 (v3 Vivado 분석 기준) |
 | 면적 | LUT 83.7 %, FF 77.3 % 절감 |
+
+**명령어 3종을 구현하지 않은 이유**
+
+OS 없이 단일 core에서 펌웨어 하나를 실행하는 구조라 필요하지 않습니다. 실제로 보드에 올린 펌웨어 886개 명령어에도 세 명령어는 없습니다.
+
+| 명령어 | 역할 | 제외 이유 |
+|---|---|---|
+| `FENCE` | 다른 core나 장치가 보는 메모리 접근 순서 보장 | 단일 core이고 cache가 없으며, 명령어를 하나씩 순서대로 끝내므로 접근 순서가 바뀌지 않음 |
+| `ECALL` | OS 등 상위 실행 환경에 서비스 요청 | 호출할 OS가 없고, 처리에 필요한 trap · CSR 구조가 없음 |
+| `EBREAK` | 실행을 멈추고 디버거로 전환 | 연결된 디버거가 없고, 처리에 필요한 trap · CSR 구조가 없음 |
 
 ### 5-2. 고찰 및 향후 개선 방향
 
 | 항목 | 현재 한계 | 개선 방향 |
 |---|---|---|
 | Opcode 오류 | 정의되지 않은 opcode 미검출, 다음 명령어로 진행하거나 MEM에서 정지 | Control Unit에 illegal opcode 검출 추가, APB 요청 차단 |
+| 미구현 명령어 | `FENCE` · `ECALL` · `EBREAK`도 정의되지 않은 opcode로 처리 | `FENCE`는 NOP으로 처리, `ECALL` · `EBREAK`는 trap · CSR 추가 후 구현 |
 | 주소 오류 | 할당되지 않은 주소 접근 시 `PREADY` 무한 대기 | `PSLVERR` 응답 또는 timeout 추가 |
 | RAM 접근 | RAM이 APB에 연결되어 load 7 cycle, store 6 cycle 소요 | RAM을 CPU에 직접 연결, APB는 주변장치 전용으로 사용 |
 | UART 수신 | 시계 화면에서 수신 문자를 읽지 않아 FIFO 32 byte 초과분 유실 | 수신 interrupt와 overrun flag 추가 |
