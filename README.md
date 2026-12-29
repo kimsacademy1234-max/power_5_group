@@ -14,6 +14,7 @@ https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 
 1. [프로젝트 목표](#1-프로젝트-목표)
 2. [RV32I_TOP 구성](#2-rv32i_top-구성)
+   - [CPU](#2-2-cpu) · [APB Requester](#2-3-apb-requester) · [페리페럴](#2-4-페리페럴)
 3. [검증 기준과 결과](#3-검증-기준과-결과)
 4. [트러블 슈팅](#4-트러블-슈팅)
 5. [결론 및 고찰](#5-결론-및-고찰)
@@ -90,41 +91,42 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 
 ### 2-4. 페리페럴
 
-<details>
-<summary><b>RAM</b>: 256 byte, byte 단위 4 bank</summary>
+#### RAM (Slave 0, `0x1000_0000`)
 
 [![APB_RAM 상세 블록도](block_diagram_img/APB_RAM_Block_Diagram_Detail.png)](block_diagram_img/APB_RAM_Block_Diagram_Detail.png)
 
-</details>
+- 64 × 8 bit bank 4개로 구성한 256 byte 메모리
+- SB / SH / SW는 필요한 byte만 쓰기, LB / LH는 부호 확장, LBU / LHU는 0 확장
 
-<details>
-<summary><b>GPO</b>: 8 bit 출력, 비트별 출력 / High-Z 선택</summary>
+#### GPO (Slave 1, `0x2000_0000`)
 
 [![GPO 상세 블록도](block_diagram_img/APB_GPO_Block_Diagram_Detail.png)](block_diagram_img/APB_GPO_Block_Diagram_Detail.png)
+
+- LED 제어용 8 bit 출력 포트
+- DDR로 비트마다 출력 또는 High-Z 선택
 
 | Offset | 이름 | 접근 | 설명 |
 |:---:|---|:---:|---|
 | `0x00` | DDR | R/W | 1: 출력, 0: High-Z |
 | `0x04` | ODR | R/W | 출력 데이터 |
 
-</details>
-
-<details>
-<summary><b>GPI</b>: 8 bit 입력, 2-FF 동기화</summary>
+#### GPI (Slave 2, `0x2000_1000`)
 
 [![GPI 상세 블록도](block_diagram_img/APB_GPI_Block_Diagram_Detail.png)](block_diagram_img/APB_GPI_Block_Diagram_Detail.png)
+
+- 스위치 입력용 8 bit 입력 포트
+- 2-FF 동기화를 거친 값을 IDR로 읽기
 
 | Offset | 이름 | 접근 | 설명 |
 |:---:|---|:---:|---|
 | `0x00` | DDR | R/W | 1: 입력 사용, 0: 0으로 읽힘 |
 | `0x04` | IDR | R | 동기화된 입력 데이터 |
 
-</details>
-
-<details>
-<summary><b>GPIO</b>: [7:4] 입력, [3:0] 출력</summary>
+#### GPIO (Slave 3, `0x2000_2000`)
 
 [![GPIO 상세 블록도](block_diagram_img/APB_GPIO_Block_Diagram_Detail.png)](block_diagram_img/APB_GPIO_Block_Diagram_Detail.png)
+
+- 8 bit 포트 하나를 입력 `[7:4]`(스위치)과 출력 `[3:0]`(LED)으로 나눠 사용
 
 | Offset | 이름 | 접근 | 설명 |
 |:---:|---|:---:|---|
@@ -132,12 +134,13 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 | `0x04` | ODR | R/W | 출력 데이터 |
 | `0x08` | IDR | R | 동기화된 입력 데이터 |
 
-</details>
-
-<details>
-<summary><b>FND</b>: 4자리 7-segment, 시계 / UART 문자 / 소프트웨어 폰트 선택</summary>
+#### FND (Slave 4, `0x2000_3000`)
 
 [![APB_FND 상세 블록도](block_diagram_img/APB_FND_Block_Diagram_Detail_v2.png)](block_diagram_img/APB_FND_Block_Diagram_Detail_v2.png)
+
+- 시계, UART 문자, 소프트웨어 폰트 중 하나를 4자리 7-segment에 표시
+- 시계는 표시 화면과 관계없이 계속 동작
+- APB 전송마다 wait state 1개 발생
 
 | Offset | 이름 | 접근 | 설명 |
 |:---:|---|:---:|---|
@@ -149,12 +152,12 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 
 레지스터 상세: [`MEMBER/anseong/README.md`](MEMBER/anseong/README.md)
 
-</details>
-
-<details>
-<summary><b>UART</b>: TX / RX FIFO 각 32 byte, 기본 9600 baud</summary>
+#### UART (Slave 5, `0x2000_4000`)
 
 [![APB_UART 상세 블록도](block_diagram_img/APB_UART_Block_Diagram_Detail.png)](block_diagram_img/APB_UART_Block_Diagram_Detail.png)
+
+- TX / RX FIFO 각 32 byte, 기본 9600 baud
+- 수신 문자는 RX FIFO에 저장, CPU가 STS를 확인한 뒤 RXD로 읽기
 
 | Offset | 이름 | 접근 | 설명 |
 |:---:|---|:---:|---|
@@ -162,8 +165,6 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 | `0x04` | TXD | W | 송신 데이터, 쓰면 TX FIFO에 저장 |
 | `0x08` | RXD | R | 수신 데이터, 읽으면 RX FIFO에서 꺼냄 |
 | `0x0C` | BRD | R/W | 100 MHz ÷ (baud × 16), 9600 baud는 651 |
-
-</details>
 
 ---
 
