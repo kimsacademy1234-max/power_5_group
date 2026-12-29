@@ -216,7 +216,7 @@ v2는 IR 배치, Requester 요청 신호 FF 출력을 포함한 구조 변경 �
 | [RV32I_MultiCycle_APB_Block_Diagram_Rev2.drawio](RV32I_MultiCycle_APB_Block_Diagram_Rev2.drawio) | 검증용 CPU / Requester / RAM 등 편집 가능한 블록도 |
 | [rtl/](rtl) · [SHA256SUMS.txt](rtl/SHA256SUMS.txt) | 12월 26일 검증에 사용한 RTL 및 ADD Pilot ROM 배포본 |
 | [sim/](sim) · [SHA256SUMS.txt](sim/SHA256SUMS.txt) | C generator, SV UVM TB, Wait/Reset harness, Bubble Sort 검증 소스 및 실행 ROM |
-| [RV32I_APB_발표_초안_v1.pptx](RV32I_APB_발표_초안_v1.pptx) · [ppt plan.txt](ppt%20plan.txt) | 초기 발표 준비 자료 (최종본 아님) |
+| [RV32I_APB_발표_초안_v1.pptx](RV32I_APB_발표_초안_v1.pptx) | 초기 발표 준비 자료 (최종본 아님) |
 | [5조_RV32I_APB_1229.pptx](../../최종발표/5조_RV32I_APB_1229.pptx) | **12월 29일 팀 최종 발표자료 (110 slides)** |
 
 ### 최종 발표자료에서 확인할 위치
@@ -272,7 +272,6 @@ MEMBER/jigyun/
 ├── 03_Final_Verification_Report_2026-12-26.pdf
 ├── RV32I_MultiCycle_APB_Block_Diagram_Rev2.drawio
 ├── RV32I_APB_발표_초안_v1.pptx
-├── ppt plan.txt
 ├── rtl/
 │   ├── README.md
 │   ├── SHA256SUMS.txt
