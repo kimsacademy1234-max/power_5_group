@@ -1,0 +1,213 @@
+{
+  "scope": "Offline audit of existing actual VCS/Vivado results; no new simulations or synthesis, no RTL changes.",
+  "main_archive_recheck": [
+    "baseline: re-audit reports byte-identical (offline only)",
+    "long: re-audit reports byte-identical (offline only)",
+    "u20: re-audit reports byte-identical (offline only)",
+    "wait: re-audit reports byte-identical (offline only)",
+    "reset: re-audit reports byte-identical (offline only)",
+    "ACT4: 5 traceability CSVs byte-identical",
+    "All five archived suites verified; no new DUT simulation performed."
+  ],
+  "original_zip_count": 5,
+  "original_raw_logs_verified": 496,
+  "raw_results": {
+    "baseline": {
+      "logs": 459,
+      "case_result_pass": 8810,
+      "fail": 0,
+      "timeout": 0,
+      "uvm_w_e_f": 0,
+      "apb_setup_access_wait_error": [
+        1956,
+        1956,
+        0,
+        0
+      ]
+    },
+    "long": {
+      "logs": 28,
+      "case_result_pass": 56,
+      "fail": 0,
+      "timeout": 0,
+      "uvm_w_e_f": 0
+    },
+    "u20": {
+      "logs": 1,
+      "case_result_pass": 2,
+      "fail": 0,
+      "timeout": 0,
+      "uvm_w_e_f": 0
+    },
+    "wait": {
+      "logs": 4,
+      "case_result_pass": 32,
+      "fail": 0,
+      "timeout": 0,
+      "uvm_w_e_f": 0
+    },
+    "reset": {
+      "logs": 4,
+      "scenarios_pass": 4,
+      "checks_pass": 24,
+      "fail": 0,
+      "uvm_w_e_f": 0
+    }
+  },
+  "primary_pass": 8840,
+  "primary_total": 8840,
+  "implemented_only_pass": 8839,
+  "marker_not_counted": 28,
+  "act4": {
+    "groups_including_nop": 301,
+    "bins_including_nop": 10487,
+    "groups_37": 300,
+    "bins_37": 10486,
+    "unique_witness_links": 10487,
+    "missing": 0
+  },
+  "rtl_hash_matches": {
+    "baseline": 10,
+    "long": 10,
+    "u20_prior_binary": 10,
+    "wait": 10,
+    "reset": 10,
+    "bubble_direct": 10,
+    "bubble_native": 10
+  },
+  "rtl_snapshot_sha256": {
+    "rtl/apb_data_mem.sv": "c70a4159feb5253fffef9cf4ef5c1ef47bc7fc1e93caf93c557de153184caca4",
+    "rtl/apb_gpi.sv": "0d871e320bea222801f551781400c5f36fe94651ffd25be7bde07afd2ba5f107",
+    "rtl/apb_gpo.sv": "5daca63630deddcedbfaa184e771177ba5263533ff43ed9c23b51a3e4ff75a92",
+    "rtl/apb_requester_prof.sv": "40a38994c6fdb06c666d87669f8d757978d64c5b9e1479021e071576dd2a3807",
+    "rtl/instruction_mem.sv": "b0701770d33e3099ad984f598717b3cc04106051392e70d521d95c5ac07650fb",
+    "rtl/pkg/rv32i_pkg.sv": "d943fba5d15a1983d17d4a835deb571b430827a6800147f2998c4b3e9b1a6ea2",
+    "rtl/rv32i.sv": "fd20093156df4950191fc14e1f3d7c1a798b6a20ddb16203ad351e0787d58947",
+    "rtl/rv32i_control_unit.sv": "914be05a1d2dba29f2ac04d59694940037f08cc591d25dd0996a3a72a78aa5c1",
+    "rtl/rv32i_cpu.sv": "08ee6b069c0a3bd4428824bfdd87a771ebfce4b0b8d9519f0b860bf6c3aa8de2",
+    "rtl/rv32i_datapath.sv": "30aa5c997d7650db0aaf15d0bd301a2665e4fa72956209bf901555952762c5a4"
+  },
+  "uvm_timing": {
+    "raw_log_count": 492,
+    "transactions": 8900,
+    "events": 53400,
+    "reproduced_files": 3,
+    "pilot_vcd_counter_edges": 48
+  },
+  "bubble": {
+    "cases": [
+      {
+        "case": 1,
+        "n": 16,
+        "cycles": 21144,
+        "final_words": 16,
+        "apb": 1079,
+        "samples": 524,
+        "reads": 374,
+        "writes": 150,
+        "rom_sha256": "0fd652a18447b085c6ab6f323d4f39f95a40b401f2673b0bf6ff041d6624d5d6"
+      },
+      {
+        "case": 2,
+        "n": 16,
+        "cycles": 8892,
+        "final_words": 16,
+        "apb": 275,
+        "samples": 256,
+        "reads": 240,
+        "writes": 16,
+        "rom_sha256": "c072a63ec40243f36ee1e0a457ab947901de3993adbb4478a8c5b1afcf3a59af"
+      },
+      {
+        "case": 3,
+        "n": 16,
+        "cycles": 30492,
+        "final_words": 16,
+        "apb": 1715,
+        "samples": 736,
+        "reads": 480,
+        "writes": 256,
+        "rom_sha256": "57cd3b4b58f95ff68c1511b6098eeef2ee8dae8befdef81a51df9d8f5f34aa46"
+      },
+      {
+        "case": 4,
+        "n": 16,
+        "cycles": 19788,
+        "final_words": 16,
+        "apb": 995,
+        "samples": 496,
+        "reads": 360,
+        "writes": 136,
+        "rom_sha256": "27f354c7124da06366c889cc3d7740022a5ec6f2cf1a936a54612d20b6b11418"
+      },
+      {
+        "case": 5,
+        "n": 16,
+        "cycles": 18264,
+        "final_words": 16,
+        "apb": 887,
+        "samples": 460,
+        "reads": 342,
+        "writes": 118,
+        "rom_sha256": "e8c580fad9ef1cefed5b9636cb98c2f5ee2f8b7910427d65af080ce1b0560aea"
+      },
+      {
+        "case": 6,
+        "n": 16,
+        "cycles": 26274,
+        "final_words": 16,
+        "apb": 1415,
+        "samples": 636,
+        "reads": 430,
+        "writes": 206,
+        "rom_sha256": "0a05cb082db4a7c0a540aab694da12b03a4ccafbffb131c6d73166bc1daed201"
+      },
+      {
+        "case": 7,
+        "n": 32,
+        "cycles": 123524,
+        "final_words": 32,
+        "apb": 6995,
+        "samples": 3008,
+        "reads": 1984,
+        "writes": 1024,
+        "rom_sha256": "b406f532f7067a00ad9e10c8e6002f25a4588c97e7d0804e3fc3e66799b48522"
+      }
+    ],
+    "passed": 7,
+    "words": 128,
+    "samples": 6116,
+    "apb_transfers": 13361,
+    "native_direction_bins": 14,
+    "prepared_manifest_count": 52
+  },
+  "vivado": {
+    "report_files_verified": 9,
+    "actual_slack": {
+      "wns_ns": 0.0,
+      "tns_ns": 0.0,
+      "whs_ns": 0.054,
+      "ths_ns": 0.0,
+      "wpws_ns": 3.75,
+      "tpws_ns": 0.0,
+      "setup_failing_endpoints": 0,
+      "hold_failing_endpoints": 0,
+      "setup_total_endpoints": 5493,
+      "hold_total_endpoints": 5493,
+      "pulse_failing_endpoints": 0,
+      "pulse_total_endpoints": 2639
+    },
+    "internal_check": {
+      "no_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "combinational_loops": 0,
+      "no_input_delay": 9,
+      "no_output_delay": 8,
+      "routable_nets": 10675,
+      "fully_routed_nets": 10675,
+      "routing_errors": 0,
+      "drc_violations": 0
+    },
+    "source_identity": "User-confirmed same functional RTL used in both VCS and Vivado; no independent Vivado source snapshot/hash. Simulation macro and ROM path are tool-specific adjustments. Fixed ROM only."
+  }
+}

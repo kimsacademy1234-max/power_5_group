@@ -1,0 +1,34 @@
+{
+  "planned": 32,
+  "PASS": 32,
+  "FAIL": 0,
+  "TIMEOUT": 0,
+  "NOT_RUN": 0,
+  "EVIDENCE_ERROR": 0,
+  "observed_cross_bins": 32,
+  "total_cross_bins": 32,
+  "passing_case_bins": 32,
+  "batches": [
+    {
+      "wait": 0,
+      "issues": [],
+      "log": true
+    },
+    {
+      "wait": 1,
+      "issues": [],
+      "log": true
+    },
+    {
+      "wait": 3,
+      "issues": [],
+      "log": true
+    },
+    {
+      "wait": 8,
+      "issues": [],
+      "log": true
+    }
+  ],
+  "scope": "APB delay supplement, not ISA certification"
+}

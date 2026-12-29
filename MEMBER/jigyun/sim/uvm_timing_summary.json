@@ -1,0 +1,734 @@
+{
+  "logs": 492,
+  "actual_transactions": 8900,
+  "event_order": [
+    "MON_IN",
+    "SCB_RX_IN",
+    "MON_OUT",
+    "COV_SAMPLE",
+    "SCB_RX_OUT",
+    "SCB_CHECK"
+  ],
+  "events": 53400,
+  "groups": {
+    "baseline": {
+      "transactions": 8810,
+      "events": 52860,
+      "execute_to_commit_ns": {
+        "0": 7832,
+        "30": 423,
+        "40": 555
+      },
+      "commit_to_check_ns": {
+        "20": 8742,
+        "31": 68
+      },
+      "execute_to_check_ns": {
+        "20": 7769,
+        "31": 63,
+        "50": 423,
+        "60": 550,
+        "71": 5
+      },
+      "input_port_delay_ns": {
+        "0": 8810
+      },
+      "output_port_delay_ns": {
+        "0": 8810
+      },
+      "cov_delay_ns": {
+        "0": 8810
+      },
+      "comparison_delay_ns": {
+        "0": 8810
+      }
+    },
+    "long": {
+      "transactions": 56,
+      "events": 336,
+      "execute_to_commit_ns": {
+        "0": 56
+      },
+      "commit_to_check_ns": {
+        "20": 56
+      },
+      "execute_to_check_ns": {
+        "20": 56
+      },
+      "input_port_delay_ns": {
+        "0": 56
+      },
+      "output_port_delay_ns": {
+        "0": 56
+      },
+      "cov_delay_ns": {
+        "0": 56
+      },
+      "comparison_delay_ns": {
+        "0": 56
+      }
+    },
+    "U20": {
+      "transactions": 2,
+      "events": 12,
+      "execute_to_commit_ns": {
+        "0": 2
+      },
+      "commit_to_check_ns": {
+        "20": 2
+      },
+      "execute_to_check_ns": {
+        "20": 2
+      },
+      "input_port_delay_ns": {
+        "0": 2
+      },
+      "output_port_delay_ns": {
+        "0": 2
+      },
+      "cov_delay_ns": {
+        "0": 2
+      },
+      "comparison_delay_ns": {
+        "0": 2
+      }
+    },
+    "wait": {
+      "transactions": 32,
+      "events": 192,
+      "execute_to_commit_ns": {
+        "30": 3,
+        "40": 8,
+        "50": 5,
+        "60": 3,
+        "70": 5,
+        "110": 3,
+        "120": 5
+      },
+      "commit_to_check_ns": {
+        "20": 32
+      },
+      "execute_to_check_ns": {
+        "50": 3,
+        "60": 8,
+        "70": 5,
+        "80": 3,
+        "90": 5,
+        "130": 3,
+        "140": 5
+      },
+      "input_port_delay_ns": {
+        "0": 32
+      },
+      "output_port_delay_ns": {
+        "0": 32
+      },
+      "cov_delay_ns": {
+        "0": 32
+      },
+      "comparison_delay_ns": {
+        "0": 32
+      }
+    }
+  },
+  "normal_main_by_kind": {
+    "non-memory_ordinary": {
+      "transactions": 7827,
+      "events": 46962,
+      "execute_to_commit_ns": {
+        "0": 7827
+      },
+      "commit_to_check_ns": {
+        "20": 7827
+      },
+      "execute_to_check_ns": {
+        "20": 7827
+      },
+      "input_port_delay_ns": {
+        "0": 7827
+      },
+      "output_port_delay_ns": {
+        "0": 7827
+      },
+      "cov_delay_ns": {
+        "0": 7827
+      },
+      "comparison_delay_ns": {
+        "0": 7827
+      }
+    },
+    "non-memory_x0_probe": {
+      "transactions": 63,
+      "events": 378,
+      "execute_to_commit_ns": {
+        "0": 63
+      },
+      "commit_to_check_ns": {
+        "31": 63
+      },
+      "execute_to_check_ns": {
+        "31": 63
+      },
+      "input_port_delay_ns": {
+        "0": 63
+      },
+      "output_port_delay_ns": {
+        "0": 63
+      },
+      "cov_delay_ns": {
+        "0": 63
+      },
+      "comparison_delay_ns": {
+        "0": 63
+      }
+    },
+    "load_ordinary": {
+      "transactions": 550,
+      "events": 3300,
+      "execute_to_commit_ns": {
+        "40": 550
+      },
+      "commit_to_check_ns": {
+        "20": 550
+      },
+      "execute_to_check_ns": {
+        "60": 550
+      },
+      "input_port_delay_ns": {
+        "0": 550
+      },
+      "output_port_delay_ns": {
+        "0": 550
+      },
+      "cov_delay_ns": {
+        "0": 550
+      },
+      "comparison_delay_ns": {
+        "0": 550
+      }
+    },
+    "load_x0_probe": {
+      "transactions": 5,
+      "events": 30,
+      "execute_to_commit_ns": {
+        "40": 5
+      },
+      "commit_to_check_ns": {
+        "31": 5
+      },
+      "execute_to_check_ns": {
+        "71": 5
+      },
+      "input_port_delay_ns": {
+        "0": 5
+      },
+      "output_port_delay_ns": {
+        "0": 5
+      },
+      "cov_delay_ns": {
+        "0": 5
+      },
+      "comparison_delay_ns": {
+        "0": 5
+      }
+    },
+    "store_ordinary": {
+      "transactions": 423,
+      "events": 2538,
+      "execute_to_commit_ns": {
+        "30": 423
+      },
+      "commit_to_check_ns": {
+        "20": 423
+      },
+      "execute_to_check_ns": {
+        "50": 423
+      },
+      "input_port_delay_ns": {
+        "0": 423
+      },
+      "output_port_delay_ns": {
+        "0": 423
+      },
+      "cov_delay_ns": {
+        "0": 423
+      },
+      "comparison_delay_ns": {
+        "0": 423
+      }
+    }
+  },
+  "wait_by_batch": {
+    "wait_00": {
+      "load": {
+        "transactions": 5,
+        "events": 30,
+        "execute_to_commit_ns": {
+          "40": 5
+        },
+        "commit_to_check_ns": {
+          "20": 5
+        },
+        "execute_to_check_ns": {
+          "60": 5
+        },
+        "input_port_delay_ns": {
+          "0": 5
+        },
+        "output_port_delay_ns": {
+          "0": 5
+        },
+        "cov_delay_ns": {
+          "0": 5
+        },
+        "comparison_delay_ns": {
+          "0": 5
+        }
+      },
+      "store": {
+        "transactions": 3,
+        "events": 18,
+        "execute_to_commit_ns": {
+          "30": 3
+        },
+        "commit_to_check_ns": {
+          "20": 3
+        },
+        "execute_to_check_ns": {
+          "50": 3
+        },
+        "input_port_delay_ns": {
+          "0": 3
+        },
+        "output_port_delay_ns": {
+          "0": 3
+        },
+        "cov_delay_ns": {
+          "0": 3
+        },
+        "comparison_delay_ns": {
+          "0": 3
+        }
+      }
+    },
+    "wait_01": {
+      "load": {
+        "transactions": 5,
+        "events": 30,
+        "execute_to_commit_ns": {
+          "50": 5
+        },
+        "commit_to_check_ns": {
+          "20": 5
+        },
+        "execute_to_check_ns": {
+          "70": 5
+        },
+        "input_port_delay_ns": {
+          "0": 5
+        },
+        "output_port_delay_ns": {
+          "0": 5
+        },
+        "cov_delay_ns": {
+          "0": 5
+        },
+        "comparison_delay_ns": {
+          "0": 5
+        }
+      },
+      "store": {
+        "transactions": 3,
+        "events": 18,
+        "execute_to_commit_ns": {
+          "40": 3
+        },
+        "commit_to_check_ns": {
+          "20": 3
+        },
+        "execute_to_check_ns": {
+          "60": 3
+        },
+        "input_port_delay_ns": {
+          "0": 3
+        },
+        "output_port_delay_ns": {
+          "0": 3
+        },
+        "cov_delay_ns": {
+          "0": 3
+        },
+        "comparison_delay_ns": {
+          "0": 3
+        }
+      }
+    },
+    "wait_03": {
+      "load": {
+        "transactions": 5,
+        "events": 30,
+        "execute_to_commit_ns": {
+          "70": 5
+        },
+        "commit_to_check_ns": {
+          "20": 5
+        },
+        "execute_to_check_ns": {
+          "90": 5
+        },
+        "input_port_delay_ns": {
+          "0": 5
+        },
+        "output_port_delay_ns": {
+          "0": 5
+        },
+        "cov_delay_ns": {
+          "0": 5
+        },
+        "comparison_delay_ns": {
+          "0": 5
+        }
+      },
+      "store": {
+        "transactions": 3,
+        "events": 18,
+        "execute_to_commit_ns": {
+          "60": 3
+        },
+        "commit_to_check_ns": {
+          "20": 3
+        },
+        "execute_to_check_ns": {
+          "80": 3
+        },
+        "input_port_delay_ns": {
+          "0": 3
+        },
+        "output_port_delay_ns": {
+          "0": 3
+        },
+        "cov_delay_ns": {
+          "0": 3
+        },
+        "comparison_delay_ns": {
+          "0": 3
+        }
+      }
+    },
+    "wait_08": {
+      "load": {
+        "transactions": 5,
+        "events": 30,
+        "execute_to_commit_ns": {
+          "120": 5
+        },
+        "commit_to_check_ns": {
+          "20": 5
+        },
+        "execute_to_check_ns": {
+          "140": 5
+        },
+        "input_port_delay_ns": {
+          "0": 5
+        },
+        "output_port_delay_ns": {
+          "0": 5
+        },
+        "cov_delay_ns": {
+          "0": 5
+        },
+        "comparison_delay_ns": {
+          "0": 5
+        }
+      },
+      "store": {
+        "transactions": 3,
+        "events": 18,
+        "execute_to_commit_ns": {
+          "110": 3
+        },
+        "commit_to_check_ns": {
+          "20": 3
+        },
+        "execute_to_check_ns": {
+          "130": 3
+        },
+        "input_port_delay_ns": {
+          "0": 3
+        },
+        "output_port_delay_ns": {
+          "0": 3
+        },
+        "cov_delay_ns": {
+          "0": 3
+        },
+        "comparison_delay_ns": {
+          "0": 3
+        }
+      }
+    }
+  },
+  "errors": 0,
+  "pilot_vcd_crosscheck": {
+    "transactions": 8,
+    "event_counter_edges": 48,
+    "log_sha256": "c29491279bc61feced8cbac16c5cf30b915064868c59e1c28ece615f4bccce37",
+    "vcd_sha256": "df54c967b4d4b22c0db5531bd03c79e225bb0373d986720b714201d765d03a2f",
+    "rows": [
+      {
+        "id": 0,
+        "MON_IN": 165,
+        "SCB_RX_IN": 165,
+        "MON_OUT": 166,
+        "COV_SAMPLE": 166,
+        "SCB_RX_OUT": 166,
+        "SCB_CHECK": 166
+      },
+      {
+        "id": 1,
+        "MON_IN": 315,
+        "SCB_RX_IN": 315,
+        "MON_OUT": 316,
+        "COV_SAMPLE": 316,
+        "SCB_RX_OUT": 316,
+        "SCB_CHECK": 316
+      },
+      {
+        "id": 2,
+        "MON_IN": 465,
+        "SCB_RX_IN": 465,
+        "MON_OUT": 466,
+        "COV_SAMPLE": 466,
+        "SCB_RX_OUT": 466,
+        "SCB_CHECK": 466
+      },
+      {
+        "id": 3,
+        "MON_IN": 615,
+        "SCB_RX_IN": 615,
+        "MON_OUT": 616,
+        "COV_SAMPLE": 616,
+        "SCB_RX_OUT": 616,
+        "SCB_CHECK": 616
+      },
+      {
+        "id": 4,
+        "MON_IN": 765,
+        "SCB_RX_IN": 765,
+        "MON_OUT": 766,
+        "COV_SAMPLE": 766,
+        "SCB_RX_OUT": 766,
+        "SCB_CHECK": 766
+      },
+      {
+        "id": 5,
+        "MON_IN": 915,
+        "SCB_RX_IN": 915,
+        "MON_OUT": 916,
+        "COV_SAMPLE": 916,
+        "SCB_RX_OUT": 916,
+        "SCB_CHECK": 916
+      },
+      {
+        "id": 6,
+        "MON_IN": 1005,
+        "SCB_RX_IN": 1005,
+        "MON_OUT": 1006,
+        "COV_SAMPLE": 1006,
+        "SCB_RX_OUT": 1006,
+        "SCB_CHECK": 1006
+      },
+      {
+        "id": 7,
+        "MON_IN": 1095,
+        "SCB_RX_IN": 1095,
+        "MON_OUT": 1096,
+        "COV_SAMPLE": 1096,
+        "SCB_RX_OUT": 1096,
+        "SCB_CHECK": 1096
+      }
+    ]
+  },
+  "reset_stage_records": {
+    "runs": 4,
+    "stage_checks": 24,
+    "rows": [
+      {
+        "batch": "LW_ACCESS_WAIT",
+        "stage_observation_ns": [
+          350,
+          352,
+          366,
+          726,
+          736,
+          746
+        ],
+        "stage_checks": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        "cov": [
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "sha256": "67b28c4dee196672779c1a11291a21c03fccd55e309d2ce1e750805ce143ad8f"
+      },
+      {
+        "batch": "LW_SETUP",
+        "stage_observation_ns": [
+          330,
+          332,
+          346,
+          706,
+          716,
+          726
+        ],
+        "stage_checks": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        "cov": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "sha256": "f4bf43abfcdff5ca9bec54c9f3e485f3d6c3ef214649cc050f27fc527eecfd6a"
+      },
+      {
+        "batch": "SW_ACCESS_WAIT",
+        "stage_observation_ns": [
+          350,
+          352,
+          366,
+          726,
+          726,
+          736
+        ],
+        "stage_checks": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        "cov": [
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "sha256": "a3d6523ea540215700490050341852005b9efab0b856304c2273253f14789c51"
+      },
+      {
+        "batch": "SW_SETUP",
+        "stage_observation_ns": [
+          330,
+          332,
+          346,
+          706,
+          706,
+          716
+        ],
+        "stage_checks": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "1"
+          ]
+        ],
+        "cov": [
+          [
+            "1",
+            "0"
+          ]
+        ],
+        "sha256": "1ed5eedb796950089fa7599d1759c2e89c5694b8d305690cf3fd4f291190496f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "planned": 4,
+  "PASS": 4,
+  "FAIL": 0,
+  "TIMEOUT": 0,
+  "NOT_RUN": 0,
+  "EVIDENCE_ERROR": 0,
+  "observed_cross_bins": 4,
+  "total_cross_bins": 4,
+  "cases": [
+    {
+      "instruction": "SW",
+      "abort_phase": "SETUP",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "instruction": "SW",
+      "abort_phase": "ACCESS_WAIT",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "instruction": "LW",
+      "abort_phase": "SETUP",
+      "status": "PASS",
+      "issues": []
+    },
+    {
+      "instruction": "LW",
+      "abort_phase": "ACCESS_WAIT",
+      "status": "PASS",
+      "issues": []
+    }
+  ]
+}
