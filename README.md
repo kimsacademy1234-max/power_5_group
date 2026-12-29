@@ -31,13 +31,18 @@ RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코�
 | [![SW11을 켜면 LED11부터 LED0까지 차례로 켜지는 영상](docs/demo/gpio_led_shift.gif)](MEMBER/dongho/시연영상/GPIO_LED순차점등.mp4) | [![SW10을 켜면 LED11~6과 LED5~0이 번갈아 켜지는 영상](docs/demo/gpio_led_toggle.gif)](MEMBER/dongho/시연영상/GPIO_LED토글점등.mp4) |
 | LED11 → LED0 방향으로 한 칸씩 이동 | LED11~6과 LED5~0 교대 점등 |
 
-이미지를 누르면 원본 영상으로 이동
+
+
 ### UART
 
 | PC 터미널 화면 | 보드 + PC 터미널 |
 |:---:|:---:|
 | [![PC 터미널에서 보낸 문자가 수신 창에 그대로 돌아오는 영상](docs/demo/uart_terminal.gif)](MEMBER/eunrang/시연영상/comportmaster만.mp4) | [![Basys-3 보드와 PC 터미널을 함께 촬영한 UART 송수신 영상](docs/demo/uart_board.gif)](MEMBER/eunrang/시연영상/보드%2Bcomportmaster.mp4) |
 | `a` `A` `z` `Z` `123456789` `!` `@` 전송, 같은 문자 수신 | Basys-3 보드에서 같은 시험 수행 (9600 baud) |
+
+
+
+
 ### FND
 
 https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
@@ -50,7 +55,7 @@ https://github.com/user-attachments/assets/a99f9ee9-5c55-4a30-ad1e-d42caee5c17b
 | 0:44 | 시계 화면에서 받은 문자를 RX FIFO에 보관했다가 표시 |
 
 
-이미지를 누르면 원본 영상으로 이동
+
 
 ---
 
