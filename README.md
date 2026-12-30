@@ -14,7 +14,7 @@ RV32I CPU에 RAM, GPO, GPI, GPIO, FND, UART를 APB 버스로 연결하고 C 코�
 
 1. [프로젝트 목표](#1-프로젝트-목표)
 2. [RV32I_TOP 구성](#2-rv32i_top-구성)
-   - [CPU](#2-2-cpu) · [APB Requester](#2-3-apb-requester) · [페리페럴](#2-4-페리페럴)
+   - [CPU](#2-2-cpu) · [APB Requester](#2-3-apb-requester) · [Peripheral](#2-4-peripheral)
 3. [검증 기준과 결과](#3-검증-기준과-결과)
 4. [트러블 슈팅](#4-트러블-슈팅)
 5. [결론 및 고찰](#5-결론-및-고찰)
@@ -126,7 +126,7 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 - IDLE → SETUP → ACCESS FSM으로 전송 제어
 - 요청 시점의 주소와 데이터를 FF에 저장해 전송이 끝날 때까지 유지
 
-### 2-4. 페리페럴
+### 2-4. Peripheral
 
 #### RAM (Slave 0, `0x1000_0000`)
 
@@ -210,7 +210,7 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 | 구분 | 검증 대상 | 방법 |
 |---|---|---|
 | 3-2. CPU · APB · RAM | [`MEMBER/jigyun/rtl`](MEMBER/jigyun/rtl) (검증용 RTL) | C + UVM (VCS) |
-| 3-3. 페리페럴 | 장치별 RTL, SoC 통합 RTL | 시뮬레이션, 보드 |
+| 3-3. Peripheral | 장치별 RTL, SoC 통합 RTL | 시뮬레이션, 보드 |
 
 > 3-2는 검증용 RTL의 결과이며 최종본 v3의 결과가 아님. v3는 CPU와 RAM 구조가 달라 같은 항목의 재검증 필요
 
@@ -264,7 +264,7 @@ flowchart LR
 - Bubble Sort: C 코드를 바탕으로 직접 작성한 assembly로 실행. 컴파일러 출력이 아님
 - 상세 결과: [`MEMBER/jigyun/README.md`](MEMBER/jigyun/README.md)
 
-### 3-3. 페리페럴 결과
+### 3-3. Peripheral 결과
 
 | 장치 | 시뮬레이션 | 보드 |
 |---|---|---|
