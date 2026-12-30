@@ -66,7 +66,7 @@ RV32I 기반 SoC 하드웨어 설계 및 임베디드 펌웨어 구현
 | 목표 | 달성 기준 | 결과 |
 |---|---|---|
 | CPU 명령어 검증 | RV32I 37종 + NOP 전체 PASS | 달성 (검증용 RTL 기준) |
-| APB 통합 | RAM과 주변장치 5종 연결, C 코드로 제어 | 달성 |
+| APB 통합 | RAM과 Peripheral 5종 연결, C 코드로 제어 | 달성 |
 | 100 MHz 동작 | Setup WNS 0 ns 이상 | 달성 (v3, +1.023 ns) |
 
 ### 개발 환경
@@ -353,7 +353,7 @@ OS 없이 단일 core에서 펌웨어 하나를 실행하는 구조라 필요하
 | Opcode 오류 | 정의되지 않은 opcode 미검출, 다음 명령어로 진행하거나 MEM에서 정지 | Control Unit에 illegal opcode 검출 추가, APB 요청 차단 |
 | 미구현 명령어 | `FENCE` · `ECALL` · `EBREAK`도 정의되지 않은 opcode로 처리 | `FENCE`는 NOP으로 처리, `ECALL` · `EBREAK`는 trap · CSR 추가 후 구현 |
 | 주소 오류 | 할당되지 않은 주소 접근 시 `PREADY` 무한 대기 | `PSLVERR` 응답 또는 timeout 추가 |
-| RAM 접근 | RAM이 APB에 연결되어 load 7 cycle, store 6 cycle 소요 | RAM을 CPU에 직접 연결, APB는 주변장치 전용으로 사용 |
+| RAM 접근 | RAM이 APB에 연결되어 load 7 cycle, store 6 cycle 소요 | RAM을 CPU에 직접 연결, APB는 Peripheral 전용으로 사용 |
 | UART 수신 | 시계 화면에서 수신 문자를 읽지 않아 FIFO 32 byte 초과분 유실 | 수신 interrupt와 overrun flag 추가 |
 | 검증 범위 | ISA 전체 검증이 검증용 RTL에 한정 | v3 대상 회귀 검증 수행 |
 

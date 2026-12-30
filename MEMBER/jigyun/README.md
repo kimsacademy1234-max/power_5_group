@@ -72,7 +72,7 @@ CPU의 MEM은 `READY=0` 동안 유지됩니다. Store는 APB 완료 상승 에�
 | `wreq`, `rreq` | `PSELx[0]`, `PENABLE`, `PWRITE` |
 | `rdata[31:0]`, `READY` | `PRDATA0[31:0]`, `PREADY[0]` |
 
-`itype[2:0]`은 CPU에서 RAM으로 직접 전달되는 교육용 설계의 별도 신호입니다(표준 APB 신호 아님). GPO / GPI 등 주변장치의 개별 검증은 본 담당 범위에서 제외합니다.
+`itype[2:0]`은 CPU에서 RAM으로 직접 전달되는 교육용 설계의 별도 신호입니다(표준 APB 신호 아님). GPO / GPI 등 Peripheral의 개별 검증은 본 담당 범위에서 제외합니다.
 
 ## RTL 보완 및 회귀검증
 
@@ -240,7 +240,7 @@ v2는 IR 배치, Requester 요청 신호 FF 출력을 포함한 구조 변경 �
 | [MEMBER/jigyun/rtl/rtl](rtl/rtl) | 개인 담당 12월 26일 검증용 RTL | 본 README의 8,840 ISA / 10,487 bins 실제 결과 |
 | [공용 rtl/](../../rtl) | 초기 공용 RTL | 검증용 10개 SV 중 6개 동일; `apb_data_mem.sv`, `rv32i_datapath.sv`, `rv32i_control_unit.sv`, `instruction_mem.sv` 및 ROM은 차이 있음 |
 | [cpu_version/v_exp/rtl](../../cpu_version/v_exp/rtl) | 별도 실험 버전 | 검증용 10개 SV 중 8개 동일; `instruction_mem.sv`, `rv32i.sv` 및 ROM 차이 있음 |
-| [cpu_version/v3/rtl](../../cpu_version/v3/rtl) | 팀 최종 통합 RTL | 별도 구조/ROM; 팀원 STA 및 주변장치 통합 결과와 개인 ISA 검증을 구분 |
+| [cpu_version/v3/rtl](../../cpu_version/v3/rtl) | 팀 최종 통합 RTL | 별도 구조/ROM; 팀원 STA 및 Peripheral 통합 결과와 개인 ISA 검증을 구분 |
 
 위 비교는 현재 GitHub blob 내용의 동일성 확인이며 새로운 VCS/Vivado 재실행은 아닙니다. 검증 대상 RTL의 기본 ROM은 ADD Pilot(128 words)입니다. Main, Long, Wait/Reset, Bubble Sort의 각 테스트 ROM 및 harness와 STA의 고정 Bubble Sort Case1 ROM을 구분해야 합니다.
 
